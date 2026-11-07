@@ -1,0 +1,205 @@
+page 10: Figure 4  Figure 4. NCP302/3 Series 2.7 V
+  frame (338.3,59.5)-(543.6,203.6), 2 curves, labels: black, black-2
+  x labels 7: linear fit residual 0.02957 over span 12
+  y labels 7: linear fit residual 3.964 over span 10.5
+  wrote parts/NCV303LSN27T1G/figures/p10_fig4.svg
+  axis labels do not fit a linear or log scale; CSV skipped
+page 10: Figure 3  Figure 3. NCP302/3 Series 0.9 V
+  frame (87.0,59.8)-(292.4,203.9), 3 curves, labels: black, black-2, black-3
+  x labels 7: linear fit residual 0.03218 over span 12
+  y labels 11: linear fit residual 0.003163 over span 1
+  wrote parts/NCV303LSN27T1G/figures/p10_fig3.svg
+  wrote parts/NCV303LSN27T1G/figures/p10_fig3_curves.csv
+page 10: Figure 5  Figure 5. NCP302/3 Series 4.5 V
+  frame (87.0,284.5)-(292.4,428.6), 2 curves, labels: black, black-2
+  x labels 7: linear fit residual 0.04267 over span 12
+  y labels 7: linear fit residual 7.459 over span 17.2
+  wrote parts/NCV303LSN27T1G/figures/p10_fig5.svg
+  axis labels do not fit a linear or log scale; CSV skipped
+page 10: Figure 6  Figure 6. NCP302/3 Series 0.9 V
+  frame (339.7,284.8)-(545.0,428.8), 2 curves, labels: black, black-2
+  x labels 7: linear fit residual 1.167 over span 150
+  y labels 5: linear fit residual 0.0002868 over span 0.2
+  wrote parts/NCV303LSN27T1G/figures/p10_fig6.svg
+  wrote parts/NCV303LSN27T1G/figures/p10_fig6_curves.csv
+page 10: Figure 8  Figure 8. NCP302/3 Series 4.5 V
+  frame (340.5,516.0)-(545.8,660.1), 2 curves, labels: black, black-2
+  x labels 8: linear fit residual 0.9356 over span 175
+  y labels 7: linear fit residual 0.002178 over span 0.6
+  wrote parts/NCV303LSN27T1G/figures/p10_fig8.svg
+  wrote parts/NCV303LSN27T1G/figures/p10_fig8_curves.csv
+page 10: Figure 7  Figure 7. NCP302/3 Series 2.7 V
+  frame (90.6,516.1)-(295.9,660.2), 2 curves, labels: black, black-2
+  x labels 8: linear fit residual 0.8888 over span 175
+  y labels 7: linear fit residual 0.0007461 over span 0.3
+  wrote parts/NCV303LSN27T1G/figures/p10_fig7.svg
+  wrote parts/NCV303LSN27T1G/figures/p10_fig7_curves.csv
+page 11: Figure 9  Figure 9. NCP302L/3L Series 0.9 V
+  frame (89.5,60.8)-(295.0,204.8), 2 curves, labels: black, black-2
+  x labels 6: linear fit residual 0.0009788 over span 1
+  y labels 6: linear fit residual 0.006275 over span 1
+  wrote parts/NCV303LSN27T1G/figures/p11_fig9.svg
+  wrote parts/NCV303LSN27T1G/figures/p11_fig9_curves.csv
+page 11: Figure 10  Figure 10. NCP302L/3L Series 2.7 V
+  frame (340.7,60.8)-(546.0,204.8), 2 curves, labels: TA=125°C, TA=125°C
+  x labels 8: linear fit residual 0.01623 over span 3.5
+  y labels 8: linear fit residual 0.02558 over span 3.5
+  wrote parts/NCV303LSN27T1G/figures/p11_fig10.svg
+  wrote parts/NCV303LSN27T1G/figures/p11_fig10_curves.csv
+page 11: Figure 12  Figure 12. NCP302H/3L Series 0.9 V
+  frame (339.6,290.2)-(544.9,434.3), 3 curves, labels: black, black-2, black-3
+  x labels 6: linear fit residual 0.003093 over span 1
+  y labels 9: linear fit residual 0.003146 over span 1.6
+  wrote parts/NCV303LSN27T1G/figures/p11_fig12.svg
+  wrote parts/NCV303LSN27T1G/figures/p11_fig12_curves.csv
+page 11: Figure 11  Figure 11. NCP302L/3L Series 4.5 V
+  frame (88.7,290.2)-(293.8,434.3), 2 curves, labels: black, black-2
+  x labels 7: linear fit residual 0.004187 over span 6
+  y labels 7: linear fit residual 0.01395 over span 6
+  wrote parts/NCV303LSN27T1G/figures/p11_fig11.svg
+  wrote parts/NCV303LSN27T1G/figures/p11_fig11_curves.csv
+page 11: Figure 14  Figure 14. NCP302H/3L Series 4.5 V
+  frame (339.9,519.4)-(545.1,663.5), 3 curves, labels: black, black-2, black-3
+  x labels 6: linear fit residual 0.01441 over span 5
+  y labels 5: linear fit residual 0.05717 over span 20
+  wrote parts/NCV303LSN27T1G/figures/p11_fig14.svg
+  wrote parts/NCV303LSN27T1G/figures/p11_fig14_curves.csv
+page 11: Figure 13  Figure 13. NCP302H/3L Series 2.7 V
+  frame (87.1,519.7)-(292.4,663.5), 3 curves, labels: black, black-2, black-3
+  x labels 7: linear fit residual 0.007134 over span 3
+  y labels 7: linear fit residual 0.03838 over span 12
+  wrote parts/NCV303LSN27T1G/figures/p11_fig13.svg
+  wrote parts/NCV303LSN27T1G/figures/p11_fig13_curves.csv
+page 12: Figure 16  Figure 16. NCP302L Series 2.7 V
+  frame (340.3,57.7)-(545.7,201.8), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 6: linear fit residual 0.02289 over span 10
+  y labels 5: linear fit residual 0.09847 over span 20
+  wrote parts/NCV303LSN27T1G/figures/p12_fig16.svg
+  wrote parts/NCV303LSN27T1G/figures/p12_fig16_curves.csv
+page 12: Figure 15  Figure 15. NCP302L Series 0.9 V
+  frame (92.4,57.8)-(297.7,201.8), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 6: linear fit residual 0.03409 over span 10
+  y labels 5: linear fit residual 0.04456 over span 20
+  wrote parts/NCV303LSN27T1G/figures/p12_fig15.svg
+  wrote parts/NCV303LSN27T1G/figures/p12_fig15_curves.csv
+page 12: Figure 18  Figure 18. NCP302H/3L Series 0.9 V
+  frame (341.6,287.9)-(546.7,432.1), 2 curves, labels: black, black-2
+  x labels 6: linear fit residual 0.004063 over span 1
+  y labels 4: linear fit residual 0.008164 over span 1.5
+  wrote parts/NCV303LSN27T1G/figures/p12_fig18.svg
+  wrote parts/NCV303LSN27T1G/figures/p12_fig18_curves.csv
+page 12: Figure 17  Figure 17. NCP302L Series 4.5 V
+  frame (89.5,288.2)-(294.8,432.3), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 6: linear fit residual 0.02068 over span 10
+  y labels 5: linear fit residual 0.09035 over span 20
+  wrote parts/NCV303LSN27T1G/figures/p12_fig17.svg
+  wrote parts/NCV303LSN27T1G/figures/p12_fig17_curves.csv
+page 12: Figure 20  Figure 20. NCP302H/3L Series 4.5 V
+  frame (340.4,517.7)-(545.7,661.7), 6 curves, labels: black, black-2, black-3, black-4, black-5, black-6
+  x labels 5: linear fit residual 0.01687 over span 4
+  y labels 8: linear fit residual 0.1016 over span 35
+  wrote parts/NCV303LSN27T1G/figures/p12_fig20.svg
+  wrote parts/NCV303LSN27T1G/figures/p12_fig20_curves.csv
+page 12: Figure 19  Figure 19. NCP302H/3L Series 2.7 V
+  frame (87.1,518.2)-(292.4,662.2), 3 curves, labels: black, black-2, black-3
+  x labels 6: linear fit residual 0.0103 over span 2.5
+  y labels 4: linear fit residual 0.1118 over span 15
+  wrote parts/NCV303LSN27T1G/figures/p12_fig19.svg
+  wrote parts/NCV303LSN27T1G/figures/p12_fig19_curves.csv
+page 13: Figure 21  Figure 21. NCP302/3 Series 0.9 V
+  frame (87.5,60.3)-(292.8,204.4), 3 curves, labels: black, black-2, black-3
+  x labels 6: linear fit residual 0.005053 over span 1
+  y labels 9: linear fit residual 0.002798 over span 1.6
+  wrote parts/NCV303LSN27T1G/figures/p13_fig21.svg
+  wrote parts/NCV303LSN27T1G/figures/p13_fig21_curves.csv
+page 13: Figure 22  Figure 22. NCP302/3 Series 2.7 V
+  frame (341.1,60.7)-(546.4,204.5), 3 curves, labels: black, black-2, black-3
+  x labels 7: linear fit residual 0.0154 over span 3
+  y labels 8: linear fit residual 0.03786 over span 14
+  wrote parts/NCV303LSN27T1G/figures/p13_fig22.svg
+  wrote parts/NCV303LSN27T1G/figures/p13_fig22_curves.csv
+page 13: Figure 23  Figure 23. NCP302/3 Series 4.5 V
+  frame (88.4,288.9)-(293.6,433.0), 3 curves, labels: black, black-2, black-3
+  x labels 6: linear fit residual 0.02228 over span 5
+  y labels 6: linear fit residual 0.03593 over span 20
+  wrote parts/NCV303LSN27T1G/figures/p13_fig23.svg
+  wrote parts/NCV303LSN27T1G/figures/p13_fig23_curves.csv
+page 13: Figure 24  Figure 24. NCP302/3 Series 0.9 V
+  frame (340.1,289.6)-(545.2,433.7), 2 curves, labels: black, black-2
+  x labels 6: linear fit residual 0.003054 over span 1
+  y labels 4: linear fit residual 0.003451 over span 1.5
+  wrote parts/NCV303LSN27T1G/figures/p13_fig24.svg
+  wrote parts/NCV303LSN27T1G/figures/p13_fig24_curves.csv
+page 13: Figure 26  Figure 26. NCP302/3 Series 4.5 V
+  frame (340.9,524.1)-(546.2,668.2), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 5: linear fit residual 0.01687 over span 4
+  y labels 5: linear fit residual 0.2808 over span 40
+  wrote parts/NCV303LSN27T1G/figures/p13_fig26.svg
+  wrote parts/NCV303LSN27T1G/figures/p13_fig26_curves.csv
+page 13: Figure 25  Figure 25. NCP302/3 Series 2.7 V
+  frame (88.2,524.9)-(293.4,669.0), 3 curves, labels: black, black-2, black-3
+  x labels 6: linear fit residual 0.007623 over span 2.5
+  y labels 5: linear fit residual 0.02011 over span 16
+  wrote parts/NCV303LSN27T1G/figures/p13_fig25.svg
+  wrote parts/NCV303LSN27T1G/figures/p13_fig25_curves.csv
+page 14: Figure 28  Figure 28. NCP302/3 Series 2.7 V
+  frame (338.3,57.5)-(543.6,201.9), 1 curves, labels: black
+  x labels 8: linear fit residual 1.427 over span 175
+  y labels 6: linear fit residual 0.001855 over span 0.5
+  wrote parts/NCV303LSN27T1G/figures/p14_fig28.svg
+  wrote parts/NCV303LSN27T1G/figures/p14_fig28_curves.csv
+page 14: Figure 27  Figure 27. NCP302/3 Series 0.9 V
+  frame (89.1,58.0)-(294.4,202.4), 1 curves, labels: black
+  x labels 7: linear fit residual 1.68 over span 150
+  y labels 7: linear fit residual 0.00216 over span 0.6
+  wrote parts/NCV303LSN27T1G/figures/p14_fig27.svg
+  wrote parts/NCV303LSN27T1G/figures/p14_fig27_curves.csv
+page 14: Figure 30  Figure 30. NCP302/3 Series 0.9 V
+  frame (341.0,286.9)-(546.0,431.5), 2 curves, labels: black, black-2
+  x labels 6: log fit residual 0.006496 over span 5
+  y labels 6: log fit residual 0.06568 over span 5
+  wrote parts/NCV303LSN27T1G/figures/p14_fig30.svg
+  wrote parts/NCV303LSN27T1G/figures/p14_fig30_curves.csv
+page 14: Figure 29  Figure 29. NCP302/3 Series 4.5 V
+  frame (90.0,288.1)-(295.3,432.1), 1 curves, labels: black
+  x labels 8: linear fit residual 1.001 over span 175
+  y labels 6: linear fit residual 0.0004572 over span 0.5
+  wrote parts/NCV303LSN27T1G/figures/p14_fig29.svg
+  wrote parts/NCV303LSN27T1G/figures/p14_fig29_curves.csv
+page 14: Figure 31  Figure 31. NCP302/3 Series 2.7 V
+  frame (90.3,526.1)-(295.3,670.7), 2 curves, labels: black, black-2
+  x labels 6: log fit residual 0.00609 over span 5
+  y labels 6: log fit residual 0.06592 over span 5
+  wrote parts/NCV303LSN27T1G/figures/p14_fig31.svg
+  wrote parts/NCV303LSN27T1G/figures/p14_fig31_curves.csv
+page 14: Figure 32  Figure 32. NCP302/3 Series 4.5 V
+  frame (341.0,526.1)-(546.0,670.7), 2 curves, labels: black, black-2
+  x labels 6: log fit residual 0.006496 over span 5
+  y labels 6: log fit residual 0.06582 over span 5
+  wrote parts/NCV303LSN27T1G/figures/p14_fig32.svg
+  wrote parts/NCV303LSN27T1G/figures/p14_fig32_curves.csv
+page 15: Figure 34  Figure 34. NCP302/3 Series 2.7 V
+  frame (339.2,57.7)-(544.5,201.8), 1 curves, labels: black
+  x labels 8: linear fit residual 1.031 over span 175
+  y labels 9: linear fit residual 1.005 over span 160
+  wrote parts/NCV303LSN27T1G/figures/p15_fig34.svg
+  wrote parts/NCV303LSN27T1G/figures/p15_fig34_curves.csv
+page 15: Figure 33  Figure 33. NCP302/3 Series 0.9 V
+  frame (86.4,57.9)-(291.7,202.1), 1 curves, labels: black
+  x labels 7: linear fit residual 0.4004 over span 150
+  y labels 7: linear fit residual 6.725 over span 250
+  wrote parts/NCV303LSN27T1G/figures/p15_fig33.svg
+  axis labels do not fit a linear or log scale; CSV skipped
+page 15: Figure 35  Figure 35. NCP302/3 Series 4.5 V
+  frame (87.4,285.5)-(292.7,429.5), 1 curves, labels: black
+  x labels 7: linear fit residual 0.7047 over span 150
+  y labels 6: linear fit residual 2.426 over span 250
+  wrote parts/NCV303LSN27T1G/figures/p15_fig35.svg
+  wrote parts/NCV303LSN27T1G/figures/p15_fig35_curves.csv
+page 15: Figure 36  Figure 36. NCP302/3 Series
+  frame (340.1,285.6)-(545.3,429.7), 1 curves, labels: black
+  x labels 8: linear fit residual 1.652 over span 175
+  y labels 5: linear fit residual 0.002001 over span 1.6
+  wrote parts/NCV303LSN27T1G/figures/p15_fig36.svg
+  wrote parts/NCV303LSN27T1G/figures/p15_fig36_curves.csv
+NCV303LSN27T1G: 34 vector figures on 27 page(s)

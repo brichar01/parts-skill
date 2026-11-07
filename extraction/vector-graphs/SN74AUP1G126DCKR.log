@@ -1,0 +1,13 @@
+page 11: Figure ?  
+  frame (245.7,316.4)-(387.5,452.8), 4 curves, labels: CL=30pF, CL=15pF, CL=10pF, CL=5pF
+  x labels 6: linear fit residual 0.0002769 over span 2.5
+  y labels 13: linear fit residual 0.003892 over span 30
+  wrote parts/SN74AUP1G126DCKR/figures/p11_vector1.svg
+  wrote parts/SN74AUP1G126DCKR/figures/p11_vector1_curves.csv
+page 16: Figure 8  Figure 8. Excellent Signal Integrity
+  frame (375.9,585.5)-(502.5,650.8), 2 curves, labels: black, black-2
+  x labels 10: linear fit residual 0.001422 over span 45
+  y labels 9: linear fit residual 0.04613 over span 4
+  wrote parts/SN74AUP1G126DCKR/figures/p16_fig8.svg
+  wrote parts/SN74AUP1G126DCKR/figures/p16_fig8_curves.csv
+SN74AUP1G126DCKR: 2 vector figures on 48 page(s)

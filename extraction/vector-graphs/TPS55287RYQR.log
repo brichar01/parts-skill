@@ -1,0 +1,145 @@
+page 10: Figure 5-1  Figure 5-1. Efficiency vs Output Current,
+  frame (99.0,120.0)-(288.1,249.2), 4 curves, labels: VIN=5V, VIN=9V, VIN=12V, VIN=20V
+  x labels 10: log fit residual 0.0006514 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p10_fig5-1.svg
+  wrote parts/TPS55287RYQR/figures/p10_fig5-1_curves.csv
+page 10: Figure 5-2  Figure 5-2. Efficiency vs Output Current,
+  frame (348.3,120.0)-(537.4,249.2), 4 curves, labels: VIN=5V, VIN=9V, VIN=12V, VIN=20V
+  x labels 10: log fit residual 0.0006611 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p10_fig5-2.svg
+  wrote parts/TPS55287RYQR/figures/p10_fig5-2_curves.csv
+page 10: Figure 5-3  Figure 5-3. Efficiency vs Output Current,
+  frame (99.0,300.4)-(288.1,429.6), 4 curves, labels: VIN=9V, VIN=12V, VIN=5V, VIN=20V
+  x labels 10: log fit residual 0.0006514 over span 5.653
+  y labels 11: linear fit residual 0.02533 over span 100
+  wrote parts/TPS55287RYQR/figures/p10_fig5-3.svg
+  wrote parts/TPS55287RYQR/figures/p10_fig5-3_curves.csv
+page 10: Figure 5-4  Figure 5-4. Efficiency vs Output Current,
+  frame (348.3,300.4)-(537.4,429.6), 4 curves, labels: VIN=9V, VIN=12V, VIN=5V, VIN=20V
+  x labels 10: log fit residual 0.0006611 over span 5.653
+  y labels 11: linear fit residual 0.02533 over span 100
+  wrote parts/TPS55287RYQR/figures/p10_fig5-4.svg
+  wrote parts/TPS55287RYQR/figures/p10_fig5-4_curves.csv
+page 10: Figure 5-5  Figure 5-5. Efficiency vs Output Current,
+  frame (99.0,480.8)-(288.1,610.0), 4 curves, labels: VIN=12V, VIN=9V, VIN=20V, VIN=5V
+  x labels 10: log fit residual 0.0006514 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p10_fig5-5.svg
+  wrote parts/TPS55287RYQR/figures/p10_fig5-5_curves.csv
+page 10: Figure 5-6  Figure 5-6. Efficiency vs Output Current,
+  frame (348.3,480.8)-(537.4,610.0), 4 curves, labels: VIN=12V, VIN=9V, VIN=20V, VIN=5V
+  x labels 10: log fit residual 0.0006611 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p10_fig5-6.svg
+  wrote parts/TPS55287RYQR/figures/p10_fig5-6_curves.csv
+page 11: Figure 5-7  Figure 5-7. Efficiency vs Output Current,
+  frame (99.0,102.0)-(288.1,231.2), 4 curves, labels: VIN=12V, VIN=20V, VIN=9V, VIN=5V
+  x labels 10: log fit residual 0.0006514 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p11_fig5-7.svg
+  wrote parts/TPS55287RYQR/figures/p11_fig5-7_curves.csv
+page 11: Figure 5-8  Figure 5-8. Efficiency vs Output Current,
+  frame (348.3,102.0)-(537.4,231.2), 4 curves, labels: VIN=12V, VIN=20V, VIN=9V, VIN=5V
+  x labels 10: log fit residual 0.0006611 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p11_fig5-8.svg
+  wrote parts/TPS55287RYQR/figures/p11_fig5-8_curves.csv
+page 11: Figure 5-9  Figure 5-9. Efficiency vs Output Current,
+  frame (99.0,282.4)-(288.1,411.6), 3 curves, labels: VIN=20V, VIN=12V, VIN=9V
+  x labels 10: log fit residual 0.0006514 over span 5.653
+  y labels 11: linear fit residual 0.02533 over span 100
+  wrote parts/TPS55287RYQR/figures/p11_fig5-9.svg
+  wrote parts/TPS55287RYQR/figures/p11_fig5-9_curves.csv
+page 11: Figure 5-10  Figure 5-10. Efficiency vs Output Current,
+  frame (348.3,282.4)-(537.4,411.6), 3 curves, labels: VIN=20V, VIN=12V, VIN=9V
+  x labels 10: log fit residual 0.0006611 over span 5.653
+  y labels 11: linear fit residual 0.02533 over span 100
+  wrote parts/TPS55287RYQR/figures/p11_fig5-10.svg
+  wrote parts/TPS55287RYQR/figures/p11_fig5-10_curves.csv
+page 11: Figure 5-11  Figure 5-11. Efficiency vs Output Current,
+  frame (99.0,462.8)-(288.1,592.0), 4 curves, labels: VIN=9V, VIN=12V, VIN=5V, VIN=18V
+  x labels 10: log fit residual 0.0006514 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p11_fig5-11.svg
+  wrote parts/TPS55287RYQR/figures/p11_fig5-11_curves.csv
+page 11: Figure 5-12  Figure 5-12. Efficiency vs Output Current,
+  frame (348.3,462.8)-(537.4,592.0), 4 curves, labels: VIN=9V, VIN=12V, VIN=5V, VIN=18V
+  x labels 10: log fit residual 0.0006611 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p11_fig5-12.svg
+  wrote parts/TPS55287RYQR/figures/p11_fig5-12_curves.csv
+page 12: Figure 5-13  Figure 5-13. Efficiency vs Output Current,
+  frame (99.0,102.0)-(288.1,231.2), 4 curves, labels: VIN=12V, VIN=9V, VIN=18V, VIN=5V
+  x labels 10: log fit residual 0.0006514 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p12_fig5-13.svg
+  wrote parts/TPS55287RYQR/figures/p12_fig5-13_curves.csv
+page 12: Figure 5-14  Figure 5-14. Efficiency vs Output Current,
+  frame (348.3,102.0)-(537.4,231.2), 4 curves, labels: VIN=12V, VIN=9V, VIN=18V, VIN=5V
+  x labels 10: log fit residual 0.0006611 over span 5.653
+  y labels 11: linear fit residual 0.02251 over span 100
+  wrote parts/TPS55287RYQR/figures/p12_fig5-14.svg
+  wrote parts/TPS55287RYQR/figures/p12_fig5-14_curves.csv
+page 12: Figure 5-15  Figure 5-15. Efficiency vs Input Voltage,
+  frame (98.2,282.4)-(287.1,412.9), 2 curves, labels: fSW=400, fSW=2MHz
+  x labels 9: linear fit residual 0.001355 over span 16
+  y labels 11: linear fit residual 0.004432 over span 20
+  wrote parts/TPS55287RYQR/figures/p12_fig5-15.svg
+  wrote parts/TPS55287RYQR/figures/p12_fig5-15_curves.csv
+page 12: Figure 5-16  Figure 5-16. Switching Frequency vs Setting Resistance
+  frame (346.6,282.5)-(539.7,416.7), 1 curves, labels: black
+  x labels 11: linear fit residual 0.00942 over span 100
+  y labels 13: linear fit residual 0.3873 over span 2400
+  wrote parts/TPS55287RYQR/figures/p12_fig5-16.svg
+  wrote parts/TPS55287RYQR/figures/p12_fig5-16_curves.csv
+page 12: Figure 5-17  Figure 5-17. Reference Voltage vs Temperature (V = 0.282V)
+  frame (102.3,464.3)-(290.5,595.2), 1 curves, labels: black
+  x labels 10: linear fit residual 0.01304 over span 180
+  y labels 7: linear fit residual 1.817e-06 over span 0.009
+  wrote parts/TPS55287RYQR/figures/p12_fig5-17.svg
+  wrote parts/TPS55287RYQR/figures/p12_fig5-17_curves.csv
+page 12: Figure 5-18  Figure 5-18. Reference Voltage vs Temperature (V = 0.508V)
+  frame (348.4,464.3)-(539.6,597.5), 1 curves, labels: black
+  x labels 10: linear fit residual 0.02003 over span 180
+  y labels 7: linear fit residual 2.156e-06 over span 0.012
+  wrote parts/TPS55287RYQR/figures/p12_fig5-18.svg
+  wrote parts/TPS55287RYQR/figures/p12_fig5-18_curves.csv
+page 13: Figure 5-19  Figure 5-19. Reference Voltage vs Temperature (V = 0.846V)
+  frame (99.1,102.1)-(290.3,235.2), 1 curves, labels: black
+  x labels 10: linear fit residual 0.02282 over span 180
+  y labels 7: linear fit residual 2.848e-06 over span 0.018
+  wrote parts/TPS55287RYQR/figures/p13_fig5-19.svg
+  wrote parts/TPS55287RYQR/figures/p13_fig5-19_curves.csv
+page 13: Figure 5-20  Figure 5-20. Reference Voltage vs Temperature (V = 1.129V)
+  frame (348.4,102.1)-(539.6,235.2), 1 curves, labels: black
+  x labels 10: linear fit residual 0.02003 over span 180
+  y labels 7: linear fit residual 5.696e-06 over span 0.036
+  wrote parts/TPS55287RYQR/figures/p13_fig5-20.svg
+  wrote parts/TPS55287RYQR/figures/p13_fig5-20_curves.csv
+page 13: Figure 5-22  Figure 5-22. Shutdown Current vs Temperature
+  frame (347.8,277.4)-(531.7,404.9), 1 curves, labels: black
+  x labels 10: linear fit residual 0.01264 over span 180
+  y labels 9: linear fit residual 0.0001269 over span 0.8
+  wrote parts/TPS55287RYQR/figures/p13_fig5-22.svg
+  wrote parts/TPS55287RYQR/figures/p13_fig5-22_curves.csv
+page 13: Figure 5-21  Figure 5-21. Quiescent Current vs Temperature
+  frame (97.8,277.4)-(285.3,406.9), 2 curves, labels: IntoVOUT,, IntoVIN,V
+  x labels 10: linear fit residual 0.0185 over span 180
+  y labels 9: log fit residual 0.0004007 over span 0.0483
+  wrote parts/TPS55287RYQR/figures/p13_fig5-21.svg
+  wrote parts/TPS55287RYQR/figures/p13_fig5-21_curves.csv
+page 13: Figure 5-23  Figure 5-23. ENABLE/UVLO Rising Threshold vs Temperature
+  frame (102.3,448.6)-(290.5,579.5), 1 curves, labels: black
+  x labels 10: linear fit residual 0.01443 over span 180
+  y labels 8: linear fit residual 9.358e-07 over span 0.007
+  wrote parts/TPS55287RYQR/figures/p13_fig5-23.svg
+  wrote parts/TPS55287RYQR/figures/p13_fig5-23_curves.csv
+page 13: Figure 5-24  Figure 5-24. Switching Frequency vs Temperature
+  frame (346.6,448.6)-(539.7,582.8), 2 curves, labels: fSW=2200, fSW=200
+  x labels 10: linear fit residual 0.01713 over span 180
+  y labels 6: linear fit residual 0.2591 over span 2500
+  wrote parts/TPS55287RYQR/figures/p13_fig5-24.svg
+  wrote parts/TPS55287RYQR/figures/p13_fig5-24_curves.csv
+TPS55287RYQR: 24 vector figures on 53 page(s)

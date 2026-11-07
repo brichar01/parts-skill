@@ -1,0 +1,19 @@
+page 81: Figure ?  
+  frame (219.1,511.2)-(487.8,633.2), 1 curves, labels: rgb(7,24,55)
+  x labels 6: linear fit residual 0.002073 over span 150
+  y labels 6: linear fit residual 0.048 over span 1500
+  wrote parts/LPC55S69JBD100K/figures/p81_vector1.svg
+  wrote parts/LPC55S69JBD100K/figures/p81_vector1_curves.csv
+page 82: Figure ?  
+  frame (222.2,119.2)-(510.2,241.2), 1 curves, labels: rgb(7,24,55)
+  x labels 6: linear fit residual 0.002034 over span 150
+  y labels 6: linear fit residual 0.00224 over span 70
+  wrote parts/LPC55S69JBD100K/figures/p82_vector1.svg
+  wrote parts/LPC55S69JBD100K/figures/p82_vector1_curves.csv
+page 82: Figure ?  
+  frame (223.7,346.4)-(511.7,467.8), 1 curves, labels: rgb(7,24,55)
+  x labels 6: linear fit residual 0.002034 over span 150
+  y labels 6: linear fit residual 0.0004825 over span 15
+  wrote parts/LPC55S69JBD100K/figures/p82_vector2.svg
+  wrote parts/LPC55S69JBD100K/figures/p82_vector2_curves.csv
+LPC55S69JBD100K: 3 vector figures on 140 page(s)

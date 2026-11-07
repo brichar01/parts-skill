@@ -1,0 +1,19 @@
+page 3: Figure 2  Figure 2. Forward Voltage
+  frame (210.4,90.3)-(415.7,234.4), 6 curves, labels: black, black-2, black-3, black-4, black-5, black-6
+  x labels 7: linear fit residual 0.001774 over span 0.6
+  y labels 4: log fit residual 0.01571 over span 3
+  wrote parts/BAT54CLT3G/figures/p3_fig2.svg
+  wrote parts/BAT54CLT3G/figures/p3_fig2_curves.csv
+page 3: Figure 3  Figure 3. Leakage Current
+  frame (210.9,301.4)-(415.8,445.7), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 7: linear fit residual 0.08269 over span 30
+  y labels 6: log fit residual 0.01327 over span 5
+  wrote parts/BAT54CLT3G/figures/p3_fig3.svg
+  wrote parts/BAT54CLT3G/figures/p3_fig3_curves.csv
+page 3: Figure 4  Figure 4. Total Capacitance
+  frame (211.2,518.2)-(416.5,662.2), 1 curves, labels: black
+  x labels 7: linear fit residual 0.1547 over span 30
+  y labels 8: linear fit residual 0.01797 over span 14
+  wrote parts/BAT54CLT3G/figures/p3_fig4.svg
+  wrote parts/BAT54CLT3G/figures/p3_fig4_curves.csv
+BAT54CLT3G: 3 vector figures on 4 page(s)

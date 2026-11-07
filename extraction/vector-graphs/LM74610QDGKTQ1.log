@@ -1,0 +1,43 @@
+page 6: Figure 2  Figure 2. Reverse Leakage at Negative Voltages
+  frame (95.2,104.8)-(282.7,237.7), 2 curves, labels: V_Reverse, V_Reverse
+  x labels 10: linear fit residual 0.0259 over span 180
+  y labels 6: linear fit residual 0.0328 over span 250
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig2.svg
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig2_curves.csv
+page 6: Figure 3  Figure 3. Anode to Cathode Startup Voltage
+  frame (349.6,105.2)-(537.3,237.7), 1 curves, labels: black
+  x labels 10: linear fit residual 0.02157 over span 180
+  y labels 7: linear fit residual 2.426e-06 over span 0.03
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig3.svg
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig3_curves.csv
+page 6: Figure 4  Figure 4. Reverse Recovery Time (T )
+  frame (95.7,279.0)-(283.3,411.5), 1 curves, labels: black
+  x labels 10: linear fit residual 0.01187 over span 180
+  y labels 6: linear fit residual 0.0001437 over span 1.25
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig4.svg
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig4_curves.csv
+page 6: Figure 5  Figure 5. VcapH and VcapL Voltage Threshold
+  frame (347.7,279.0)-(535.3,411.5), 2 curves, labels: VCAPH, VCAPL
+  x labels 10: linear fit residual 0.01187 over span 180
+  y labels 7: linear fit residual 0.0001738 over span 1.5
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig5.svg
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig5_curves.csv
+page 6: Figure 6  Figure 6. Duty Cycle of the Output Voltage at Startup
+  frame (94.8,452.3)-(282.4,585.3), 4 curves, labels: 25qC, 85qC, -40qC, 125qC
+  x labels 11: linear fit residual 0.000172 over span 1
+  y labels 11: linear fit residual 0.01368 over span 100
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig6.svg
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig6_curves.csv
+page 6: Figure 7  Figure 7. Duty Cycle of the Output Voltage
+  frame (346.8,452.3)-(534.3,585.3), 4 curves, labels: 25qC, 85qC, -40qC, 125qC
+  x labels 11: linear fit residual 0.000921 over span 10
+  y labels 7: linear fit residual 0.01032 over span 120
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig7.svg
+  wrote parts/LM74610QDGKTQ1/figures/p6_fig7_curves.csv
+page 7: Figure 8  Figure 8. Voltage Across Body Diode vs Vcap Charging Current
+  frame (219.8,95.9)-(407.8,229.5), 1 curves, labels: black
+  x labels 12: linear fit residual 5.015e-05 over span 0.55
+  y labels 7: linear fit residual 0.01444 over span 150
+  wrote parts/LM74610QDGKTQ1/figures/p7_fig8.svg
+  wrote parts/LM74610QDGKTQ1/figures/p7_fig8_curves.csv
+LM74610QDGKTQ1: 7 vector figures on 31 page(s)

@@ -1,0 +1,284 @@
+# House footprint rules.
+#
+# Merged from the personal hardware guidelines:
+#   ~/personal/Personal/electronics/Hardware Guidelines.md
+#   ~/personal/Personal/electronics/Footprints.md
+# plus the measurement plan for the constants it supplies.
+#
+# Status: partial. The layer, land, mask and naming rules are cited. A few
+# constants remain provisional or unverified: the silk-to-pad clearance (a DRC
+# setting, not a house dimension), paste fractions, and the IPC land-generation
+# toe/heel/side. Appendix B (manufacturer codes) and Table 1 (pattern variants)
+# are referenced by Footprints.md but are not present in the vault, so `_N` in
+# the examples is provisional.
+#
+# The checker resolves every const.* in a footprint.yaml against this file:
+# `unverified` rejects, `provisional` passes with a warning.
+#
+# `source` paths are `~/...` for the personal vault and repo-relative otherwise.
+version: 1
+status: partial
+
+constants:
+  # Numeric values and short enums only. Qualitative rules live under `rules`.
+
+  courtyard_margin:
+    value: 0.25
+    unit: mm
+    class: library
+    basis: excess beyond the component body and any pads
+    source: "~/personal/Personal/electronics/Footprints.md:19"
+    status: cited
+
+  courtyard_line_width:
+    value: 0.05
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:19"
+    status: cited
+
+  silk_line_width:
+    value: 0.2
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:13"
+    status: cited
+
+  silk_to_pad:
+    value: 0.15
+    unit: mm
+    class: drc
+    basis: clearance used when trimming the silk outline at pads
+    source: null
+    status: provisional
+    note: "Footprints.md:13 says the overlay must not cross the pads but gives no clearance; this is a DRC setting"
+
+  assembly_line_width:
+    value: 0.1
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:6"
+    status: cited
+
+  designator_height:
+    value: 1.0
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:8"
+    status: cited
+
+  designator_font:
+    value: Arial
+    unit: font
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:8"
+    status: cited
+
+  pin1_indicator_diameter:
+    value: 0.5
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:10,15"
+    status: cited
+
+  pin1_indicator_diameter_connectors:
+    value: 1.0
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:15"
+    status: cited
+
+  center_marker_length:
+    value: 1.0
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:17"
+    status: cited
+
+  center_marker_width:
+    value: 0.1
+    unit: mm
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:17"
+    status: cited
+
+  center_marker_layer:
+    value: Component Center
+    unit: layer
+    class: library
+    basis: KiCad user layer named "Component Center"
+    source: "~/personal/Personal/electronics/Footprints.md:16"
+    status: provisional
+
+  body3d_layer:
+    value: 3D Body
+    unit: layer
+    class: library
+    basis: KiCad user layer named "3D Body"
+    source: "~/personal/Personal/electronics/footprint_view.png"
+    status: cited
+
+  mask_dam_min:
+    value: 0.10
+    unit: mm
+    class: process
+    basis: minimum solder mask dam width
+    source: "~/personal/Personal/electronics/Footprints.md:34"
+    status: cited
+
+  mask_expansion_min:
+    value: 0.07
+    unit: mm
+    class: process
+    basis: minimum safe reduction of mask expansion to keep a dam
+    source: "~/personal/Personal/electronics/Footprints.md:36"
+    status: cited
+
+  zero_orientation:
+    value: IPC-7351B
+    unit: standard
+    class: library
+    source: "~/personal/Personal/electronics/Footprints.md:38"
+    status: cited
+
+  pattern_variant:
+    value: N
+    unit: code
+    class: naming
+    source: "~/personal/Personal/electronics/Footprints.md:49-55"
+    status: provisional
+    note: "Table 1 is absent; the generic examples use N and S, the manufacturer-specific example uses R. N is provisional."
+
+  annular_ring_min:
+    value: 0.15
+    unit: mm
+    class: library
+    basis: minimum annular ring on through-hole pads
+    source: "../../workspaces/kicad-mcp/candidate-endpoints/geometry-measurement-plan.md:285"
+    status: illustrative
+    note: "not in the house guidelines; from the plan's example ruleset"
+
+  paste_ratio:
+    value: 1.0
+    unit: fraction_of_pad_area
+    class: process
+    basis: stencil aperture area as a fraction of pad area
+    source: null
+    status: provisional
+    note: "the house guidelines do not cover paste; KiCad stores a shrink ratio where 0.0 means no shrink"
+
+  thermal_paste_ratio:
+    value: 0.5
+    unit: fraction_of_pad_area
+    class: process
+    basis: paste coverage on exposed thermal pads
+    source: null
+    status: provisional
+
+  roundrect_ratio:
+    value: 0.25
+    unit: ratio_of_min_axis
+    class: library
+    basis: default roundrect ratio when no radius is printed
+    source: null
+    status: provisional
+
+  sagitta:
+    value: 0.001
+    unit: mm
+    class: geometry
+    basis: arc segmentation budget, added to the tolerance
+    source: "../../workspaces/kicad-mcp/candidate-endpoints/geometry-measurement-plan.md (geometry engine)"
+    status: illustrative
+
+rules:
+  assembly:
+    basis: maximum_dimensions
+    exclude: [lead_protrusions]
+    line_width: assembly_line_width
+    designator: {layer: assembly, justify: center, font: designator_font, height: designator_height}
+    pin1: {shape: dot, diameter: pin1_indicator_diameter}
+    source: "~/personal/Personal/electronics/Footprints.md:3-10"
+
+  body3d:
+    include: [body, leads, terminals, pads]
+    layer: body3d_layer
+    source: "~/personal/Personal/electronics/footprint_view.png"
+
+  silk:
+    basis: maximum_dimensions
+    outside: true
+    cover_pads: false
+    must_be_visible_after_placement: true
+    alignment: inner_edge_on_assembly_centre
+    line_width: silk_line_width
+    trim_clearance: silk_to_pad
+    pin1: {shape: dot, diameter: pin1_indicator_diameter}
+    source: "~/personal/Personal/electronics/Footprints.md:12-15; footprint_view.png caption"
+
+  center:
+    shape: cross
+    length: center_marker_length
+    line_width: center_marker_width
+    layer: center_marker_layer
+    source: "~/personal/Personal/electronics/Footprints.md:16-17"
+
+  courtyard:
+    basis: [body3d, pads]
+    margin: courtyard_margin
+    line_width: courtyard_line_width
+    may_extend: true
+    note: "the 3D body includes leads and pads, so the courtyard is the 3D body union plus 0.25, not max body plus 0.25"
+    source: "~/personal/Personal/electronics/Footprints.md:18-21; footprint_view.png"
+
+  board_shape:
+    in_footprints: false
+    source: "~/personal/Personal/electronics/Footprints.md:22-24"
+
+  land:
+    default: datasheet
+    meaning: manufacturer recommended land pattern
+    designators: numeric
+    zero_orientation: zero_orientation
+    source: "~/personal/Personal/electronics/Footprints.md:26-30,37-38"
+
+  mask:
+    default: rule
+    meaning: rule expansion, not 0 mm; manufacturer recommendation preferred
+    manufacturer_recommendation: preferred
+    zero_expansion: almost_never_appropriate
+    dam_min: mask_dam_min
+    expansion_min: mask_expansion_min
+    source: "~/personal/Personal/electronics/Footprints.md:31-36"
+
+  naming:
+    generic:
+      standard: [IPC-7351B, IPC-7251]
+      format: "[PackageFamily][Pitch]P[BodyWidth]X[BodyLength]X[Height]-[PinQuantity][PatternVariant]"
+      thermal_suffix: "T[length]X[width]"
+      examples:
+        - RESC1005X04S
+        - QFN50P350X350X100-19N
+        - QFN50P500X400X80-29ST355X255
+      source: "~/personal/Personal/electronics/Footprints.md:41-59"
+    manufacturer_specific:
+      format: "[ManufacturerCode]-[MFRPackageCode][-Variation]_[PatternVariant]"
+      example: TI-DBV0006A_R
+      notes:
+        - "Appendix B (manufacturer codes) and Table 1 (pattern variants) are referenced but absent"
+        - "replace white space in the package code with underscores"
+        - "if there is no package code, use the part number"
+      source: "~/personal/Personal/electronics/Footprints.md:60-79"
+    description:
+      rule: start with the package type and pin quantity when feasible
+      examples:
+        - "SOT-23, TI DBV0006A, TI Recommend Footprint"
+        - "QFN-32, Body 5.00x5.00mm, Pitch 0.50mm, Thermal Pad 3.60x3.60mm"
+      source: "~/personal/Personal/electronics/Footprints.md:80-87"
+
+ipc:
+  # Only read when land.mode: ipc. No value has been checked against IPC-7351B.
+  density: B
+  toe: {value: null, unit: mm, source: null, status: unverified}
+  heel: {value: null, unit: mm, source: null, status: unverified}
+  side: {value: null, unit: mm, source: null, status: unverified}

@@ -1,0 +1,13 @@
+page 5: Figure 5-4  Figure 5-4. DC Voltage Sweep I-V Curve
+  frame (344.7,283.7)-(540.4,419.4), 3 curves, labels: red, red-2, red-3
+  x labels 13: linear fit residual 0.004245 over span 60
+  y labels 11: linear fit residual 0.0007168 over span 5
+  wrote parts/ESDS552DBZR/figures/p5_fig5-4.svg
+  wrote parts/ESDS552DBZR/figures/p5_fig5-4_curves.csv
+page 5: Figure 5-3  Figure 5-3. Leakage Current vs Temperature
+  frame (88.0,283.9)-(293.7,429.5), 1 curves, labels: red
+  x labels 9: linear fit residual 0.01556 over span 200
+  y labels 8: linear fit residual 0.0008415 over span 7
+  wrote parts/ESDS552DBZR/figures/p5_fig5-3.svg
+  wrote parts/ESDS552DBZR/figures/p5_fig5-3_curves.csv
+ESDS552DBZR: 2 vector figures on 14 page(s)

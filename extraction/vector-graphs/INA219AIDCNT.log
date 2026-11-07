@@ -1,0 +1,67 @@
+page 7: Figure 3  Figure 3. ADC Shunt Offset vs Temperature
+  frame (354.7,119.0)-(536.8,242.4), 8 curves, labels: black, black-2, black-3, black-4, black-5, black-6, black-7, black-8
+  x labels 8: linear fit residual 0.1595 over span 165
+  y labels 11: linear fit residual 0.04323 over span 200
+  wrote parts/INA219AIDCNT/figures/p7_fig3.svg
+  wrote parts/INA219AIDCNT/figures/p7_fig3_curves.csv
+page 7: Figure 2  Figure 2. Frequency Response
+  frame (104.4,119.2)-(286.6,242.5), 2 curves, labels: black, black-2
+  x labels 6: log fit residual 0.002079 over span 5
+  y labels 11: linear fit residual 1.107 over span 100
+  wrote parts/INA219AIDCNT/figures/p7_fig2.svg
+  wrote parts/INA219AIDCNT/figures/p7_fig2_curves.csv
+page 7: Figure 4  Figure 4. ADC Shunt Gain Error vs Temperature
+  frame (102.7,318.3)-(284.8,441.7), 8 curves, labels: black, black-2, black-3, black-4, black-5, black-6, black-7, black-8
+  x labels 8: linear fit residual 0.1595 over span 165
+  y labels 11: linear fit residual 0.3864 over span 200
+  wrote parts/INA219AIDCNT/figures/p7_fig4.svg
+  wrote parts/INA219AIDCNT/figures/p7_fig4_curves.csv
+page 7: Figure 5  Figure 5. ADC Bus Voltage Offset vs Temperature
+  frame (351.1,318.3)-(533.2,441.7), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 8: linear fit residual 0.1589 over span 165
+  y labels 11: linear fit residual 0.001973 over span 50
+  wrote parts/INA219AIDCNT/figures/p7_fig5.svg
+  wrote parts/INA219AIDCNT/figures/p7_fig5_curves.csv
+page 7: Figure 7  Figure 7. Integral Nonlinearity vs Input Voltage
+  frame (353.1,517.5)-(535.2,641.0), 1 curves, labels: black
+  x labels 9: linear fit residual 0.0001784 over span 0.8
+  y labels 9: linear fit residual 0.1308 over span 40
+  wrote parts/INA219AIDCNT/figures/p7_fig7.svg
+  wrote parts/INA219AIDCNT/figures/p7_fig7_curves.csv
+page 7: Figure 6  Figure 6. ADC Bus Gain Error vs Temperature
+  frame (102.7,517.9)-(284.8,641.3), 2 curves, labels: black, black-2
+  x labels 8: linear fit residual 0.1595 over span 165
+  y labels 11: linear fit residual 0.4212 over span 200
+  wrote parts/INA219AIDCNT/figures/p7_fig6.svg
+  wrote parts/INA219AIDCNT/figures/p7_fig6_curves.csv
+page 8: Figure 8  Figure 8. Input Currents With Large Differential
+  frame (101.6,109.7)-(283.7,233.1), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 7: linear fit residual 0.03012 over span 30
+  y labels 8: linear fit residual 0.02661 over span 3.5
+  wrote parts/INA219AIDCNT/figures/p8_fig8.svg
+  wrote parts/INA219AIDCNT/figures/p8_fig8_curves.csv
+page 8: Figure 9  Figure 9. Active I vs Temperature
+  frame (352.4,110.3)-(534.5,233.7), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 8: linear fit residual 0.1556 over span 165
+  y labels 7: linear fit residual 4.514e-05 over span 1.2
+  wrote parts/INA219AIDCNT/figures/p8_fig9.svg
+  wrote parts/INA219AIDCNT/figures/p8_fig9_curves.csv
+page 8: Figure 10  Figure 10. Shutdown I vs Temperature
+  frame (99.9,318.6)-(282.1,442.0), 4 curves, labels: black, black-2, black-3, black-4
+  x labels 8: linear fit residual 0.9069 over span 165
+  y labels 9: linear fit residual 0.0005671 over span 16
+  wrote parts/INA219AIDCNT/figures/p8_fig10.svg
+  wrote parts/INA219AIDCNT/figures/p8_fig10_curves.csv
+page 8: Figure 11  Figure 11. Active I vs I 2 C Clock Frequency
+  frame (352.4,319.6)-(534.6,443.1), 2 curves, labels: black, black-2
+  x labels 5: log fit residual 0.0009223 over span 4
+  y labels 11: linear fit residual 3.388e-05 over span 1
+  wrote parts/INA219AIDCNT/figures/p8_fig11.svg
+  wrote parts/INA219AIDCNT/figures/p8_fig11_curves.csv
+page 8: Figure 12  Figure 12. Shutdown I vs I 2 C Clock Frequency
+  frame (226.3,519.9)-(408.5,643.4), 2 curves, labels: black, black-2
+  x labels 5: log fit residual 0.0009223 over span 4
+  y labels 7: linear fit residual 0.006944 over span 300
+  wrote parts/INA219AIDCNT/figures/p8_fig12.svg
+  wrote parts/INA219AIDCNT/figures/p8_fig12_curves.csv
+INA219AIDCNT: 11 vector figures on 38 page(s)

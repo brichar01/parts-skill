@@ -1,0 +1,25 @@
+page 3: Figure ?  
+  frame (90.6,220.4)-(259.8,340.4), 3 curves, labels: gray, gray-2, black
+  x labels 5: linear fit residual 0.006909 over span 4
+  y labels 13: linear fit residual 0.06733 over span 12
+  wrote parts/CDSOT23-0502B/figures/p3_vector1.svg
+  wrote parts/CDSOT23-0502B/figures/p3_vector1_curves.csv
+page 3: Figure ?  
+  frame (354.6,222.1)-(522.1,339.9), 4 curves, labels: gray, gray-2, gray-3, black
+  x labels 7: linear fit residual 0.1023 over span 30
+  y labels 7: linear fit residual 1.181 over span 120
+  wrote parts/CDSOT23-0502B/figures/p3_vector2.svg
+  wrote parts/CDSOT23-0502B/figures/p3_vector2_curves.csv
+page 3: Figure ?  
+  frame (90.7,415.3)-(259.9,537.8), 3 curves, labels: gray, gray-2, black
+  x labels 11: linear fit residual 0.03861 over span 10
+  y labels 16: linear fit residual 0.03604 over span 15
+  wrote parts/CDSOT23-0502B/figures/p3_vector3.svg
+  wrote parts/CDSOT23-0502B/figures/p3_vector3_curves.csv
+page 3: Figure ?  
+  frame (355.4,417.7)-(522.8,537.9), 3 curves, labels: gray, gray-2, black
+  x labels 5: linear fit residual 0.03706 over span 20
+  y labels 9: linear fit residual 0.3132 over span 40
+  wrote parts/CDSOT23-0502B/figures/p3_vector4.svg
+  wrote parts/CDSOT23-0502B/figures/p3_vector4_curves.csv
+CDSOT23-0502B: 4 vector figures on 4 page(s)

@@ -1,0 +1,155 @@
+# Hand-written example for mcp/footprint-grammar.md.
+# const.* resolve against house/footprint-rules.yaml (status: partial).
+schema: footprint/1
+
+part:
+  code: LP5569RTWR
+  name: TI-RTW0024B_N             # house manufacturer-specific name; N provisional (Table 1 absent)
+  description: "WQFN-24, 24 pins, TI RTW0024B, manufacturer land pattern"
+  variant: RTW0024B
+
+source:
+  datasheet: LP5569RTWR.pdf
+  document: SNVSAP8A
+  revision: "July 2017, revised September 2017; package drawing 4219135/B, 11/2016"
+  pages: {package: 90, land: 91}
+
+package:
+  family: quad
+  generator: quad@1
+  pins: 24
+  pad1: sw
+  numbering: ccw
+  aliases: {EP: 25}
+
+land:
+  mode: datasheet
+
+datum:
+  footprint_origin: pad.1.center
+  dimension_datum: body.center
+  zero_orientation: IPC-7351B
+  rotation: 0
+
+format:
+  quantum: 0.001
+
+dimensions:
+  # Package outline, p.90. D/E are 4.15 max, 3.85 min.
+  D:  {value: 4.00, tol: 0.15, class: nominal, quantity: length, scope: component,
+       source: "p.90 RTW0024B 'D' (3.85/4.15)",
+       observe: extent(body, x)}
+  E:  {value: 4.00, tol: 0.15, class: nominal, quantity: length, scope: component,
+       source: "p.90 RTW0024B 'E' (3.85/4.15)",
+       observe: extent(body, y)}
+  A:  {value: 0.80, tol: 0.0, class: max, quantity: length, scope: component,
+       source: "p.90 RTW0024B, 0.8 max height"}
+  A1: {value: 0.05, tol: 0.0, class: max, quantity: length, scope: component,
+       source: "p.90 RTW0024B, 0.00/0.05 standoff"}
+  D2: {value: 2.45, tol: 0.10, class: nominal, quantity: length, scope: component,
+       source: "p.90 RTW0024B exposed thermal pad 2.45 +/- 0.1",
+       observe: pad:EP.size.width}
+  E2: {value: 2.45, tol: 0.10, class: nominal, quantity: length, scope: component,
+       source: "p.90 RTW0024B exposed thermal pad 2.45 +/- 0.1",
+       observe: pad:EP.size.height}
+  e:  {value: 0.50, tol: 0.01, class: nominal, quantity: length, scope: component,
+       source: "p.90 RTW0024B '24X 0.5'; p.91 land pattern '20X (0.5)'",
+       observe: pitch(pad:1, pad:2)}
+  b:  {value: 0.30, tol: 0.05, class: nominal, quantity: length, scope: component,
+       source: "p.90 RTW0024B '24X 0.3', lead width"}
+  L:  {value: 0.18, tol: 0.05, class: nominal, quantity: length, scope: component,
+       source: "p.90 RTW0024B '24X 0.18', lead length"}
+
+  # Land pattern, p.91. Pad size is quoted in the pad's local frame: 0.6 radial,
+  # 0.24 tangential, before the generator rotates it onto each side.
+  land_l:    {value: 0.60, tol: 0.01, class: nominal, quantity: length, scope: land,
+              source: "p.91 land pattern '24X (0.6)', radial pad length",
+              observe: pad:1.size.width}
+  land_w:    {value: 0.24, tol: 0.01, class: nominal, quantity: length, scope: land,
+              source: "p.91 land pattern '24X (0.24)', tangential pad width",
+              observe: pad:1.size.height}
+  land_span: {value: 3.80, tol: 0.01, class: nominal, quantity: length, scope: land,
+              source: "p.91 land pattern '(3.8)', outer edge to outer edge",
+              observe: outer_span(pads.all, x)}
+  via_pitch: {value: 0.97, tol: 0.01, class: nominal, quantity: length, scope: land,
+              source: "p.91 land pattern '(0.97)', via offset from centre"}
+  via_drill: {value: 0.20, tol: 0.01, class: nominal, quantity: length, scope: land,
+              source: "p.91 land pattern '(Ø0.2) TYP VIA'"}
+  pad_corner_r: {value: 0.05, tol: 0.01, class: nominal, quantity: length, scope: land,
+                 source: "p.91 land pattern '(R0.05) TYP'"}
+
+geometry:
+  pads:
+    gen: quad
+    pitch: dim.e
+    outer_edge: dim.land_span / 2
+    size: {width: dim.land_l, height: dim.land_w}
+    shape: roundrect
+    corner_radius: dim.pad_corner_r
+    mask: {mode: rule, dam_min: const.mask_dam_min}
+    paste_ratio: const.paste_ratio
+    thermal:
+      number: EP
+      size: {width: dim.D2, height: dim.E2}
+      paste: {mode: grid, cells: [3, 3], ratio: const.thermal_paste_ratio}
+      vias: {pattern: cross, count: 5, pitch: dim.via_pitch, drill: dim.via_drill}
+  body:
+    rect: {width: dim.D, height: dim.E}
+  body3d:
+    gen: component
+    include: [body, pads]
+    layer: const.body3d_layer
+  courtyard:
+    gen: body3d_union
+    margin: const.courtyard_margin
+    line_width: const.courtyard_line_width
+  center:
+    gen: cross
+    length: const.center_marker_length
+    line_width: const.center_marker_width
+    layer: const.center_marker_layer
+  silk:
+    gen: none                     # 0.5 mm pitch leaves no room for a body outline
+  fab:
+    gen: body_outline
+    basis: maximum
+    line_width: const.assembly_line_width
+    pin1: dot
+  three_d:
+    model: LP5569RTWR.step        # vendored separately; no model in the datasheet
+
+annotations:
+  reference: {layer: F_Fab, height: const.designator_height, font: const.designator_font, justify: center}
+
+over_determined:
+  - id: land_square
+    value: 0.0
+    tol: 0.01
+    expr: outer_span(pads.all, x) - outer_span(pads.all, y)
+    source: "p.91 land pattern is 3.8 by 3.8"
+  - id: exposed_pad_centred
+    value: 0.0
+    tol: 0.01
+    expr: delta(pad:EP.center, body.center, x) + delta(pad:EP.center, body.center, y)
+    source: "p.90 exposed pad is centred on the body"
+  - id: land_span_clears_thermal_pad
+    value: 0.075
+    tol: 0.01
+    expr: (dim.land_span - 2 * dim.land_l) / 2 - dim.D2 / 2
+    source: "derived: (3.80 - 1.20) / 2 - 1.225 = 0.075 gap, p.91"
+
+deviations:
+  # silk_present is a house rule; the plan's example ruleset only lists silk_to_pad.
+  - rule: silk_present
+    value: false
+    reason: 0.5 mm pitch, the perimeter pads leave no silk corridor
+    source: "p.91 land pattern"
+
+exceptions:
+  A:         {reason: package height, 3D, kind: 3d-only, source: "p.90 '0.8 max'"}
+  A1:        {reason: standoff, 3D body feature, kind: 3d-only, source: "p.90 '0.00/0.05'"}
+  b:         {reason: lead width 0.3, the land pad is 0.24 wide, kind: land-only, source: "p.90 '24X 0.3'"}
+  L:         {reason: lead length 0.18, the land pad is 0.6 long, kind: land-only, source: "p.90 '24X 0.18'"}
+  via_pitch: {reason: thermal vias are NPTH pads; the plan has no via selector, kind: 3d-only, source: "p.91 '(0.97)'"}
+  via_drill: {reason: thermal vias are NPTH pads; the plan has no via selector, kind: 3d-only, source: "p.91 '(Ø0.2) TYP'"}
+  pad_corner_r: {reason: pad corner radius is not in the item serialization, kind: not-in-item-model, source: "p.91 '(R0.05) TYP'"}

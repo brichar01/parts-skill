@@ -1,0 +1,31 @@
+page 3: Figure ?  
+  frame (336.1,444.4)-(519.2,559.8), 2 curves, labels: gray, rgb(22,49,26)
+  x labels 5: log fit residual 0.003512 over span 4
+  y labels 4: log fit residual 7.799e-05 over span 3
+  wrote parts/SMAJ24A/figures/p3_vector5.svg
+  wrote parts/SMAJ24A/figures/p3_vector5_curves.csv
+page 4: Figure 5  Figure 5 - Typical Junction Capacitance
+  frame (140.6,164.3)-(283.0,283.7), 6 curves, labels: teal, gray, gray-2, gray-3, gray-4, gray-5
+  x labels 8: linear fit residual 1.369 over span 175
+  y labels 6: linear fit residual 0.1041 over span 100
+  wrote parts/SMAJ24A/figures/p4_fig5.svg
+  wrote parts/SMAJ24A/figures/p4_fig5_curves.csv
+page 4: Figure 6  Figure 6 - Typical Transient Thermal Impedance
+  frame (395.8,165.1)-(547.6,286.9), 1 curves, labels: teal
+  x labels 5: linear fit residual 0.01805 over span 4
+  y labels 4: linear fit residual 2.286 over span 150
+  wrote parts/SMAJ24A/figures/p4_fig6.svg
+  wrote parts/SMAJ24A/figures/p4_fig6_curves.csv
+page 4: Figure 7  Figure 7 - Maximum Non-Repetitive Forward Surge
+  frame (114.2,361.6)-(301.7,484.1), 4 curves, labels: gray, rgb(22,49,26), rgb(22,49,26)-2, rgb(22,49,26)-3
+  x labels 4: log fit residual 0.002688 over span 3
+  y labels 4: log fit residual 5.329e-14 over span 3
+  wrote parts/SMAJ24A/figures/p4_fig7.svg
+  wrote parts/SMAJ24A/figures/p4_fig7_curves.csv
+page 4: Figure ?  
+  frame (127.9,564.0)-(284.6,700.2), 1 curves, labels: teal
+  x labels 3: log fit residual 0.002048 over span 2
+  y labels 8: linear fit residual 1.705e-13 over span 70
+  wrote parts/SMAJ24A/figures/p4_vector10.svg
+  wrote parts/SMAJ24A/figures/p4_vector10_curves.csv
+SMAJ24A: 5 vector figures on 6 page(s)

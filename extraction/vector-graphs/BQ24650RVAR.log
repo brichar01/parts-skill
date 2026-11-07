@@ -1,0 +1,7 @@
+page 29: Figure 23  Figure 23. Efficiency vs Output Voltage
+  frame (219.2,78.5)-(406.8,218.6), 1 curves, labels: rgb(71,7,55)
+  x labels 5: linear fit residual 0.03147 over span 20
+  y labels 5: log fit residual 0.001786 over span 0.09691
+  wrote parts/BQ24650RVAR/figures/p29_fig23.svg
+  wrote parts/BQ24650RVAR/figures/p29_fig23_curves.csv
+BQ24650RVAR: 1 vector figures on 39 page(s)
