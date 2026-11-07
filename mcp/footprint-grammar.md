@@ -1,9 +1,5 @@
 # Footprint grammar
 
-Status: proposal, no implementation yet. Companion to
-`../../../workspaces/kicad-mcp/candidate-endpoints/geometry-measurement-plan.md` (below,
-*the plan*).
-
 ## 1. Purpose
 
 parts-mcp today produces one output per part, `parts/<C>/summary.md`, written for a human and cited

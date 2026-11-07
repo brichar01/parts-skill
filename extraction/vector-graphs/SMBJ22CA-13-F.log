@@ -1,7 +1,0 @@
-page 4: Figure ?  
-  frame (112.5,329.7)-(291.8,509.7), 3 curves, labels: black, black-2, black-3
-  x labels 6: log fit residual 0.03157 over span 5
-  y labels 4: log fit residual 0.01452 over span 3
-  wrote parts/SMBJ22CA-13-F/figures/p4_vector4.svg
-  wrote parts/SMBJ22CA-13-F/figures/p4_vector4_curves.csv
-SMBJ22CA-13-F: 1 vector figures on 6 page(s)
