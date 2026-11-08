@@ -42,7 +42,7 @@ wheels = [
 ]
 
 [[package]]
-name = "parts-mcp"
+name = "parts-skill"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

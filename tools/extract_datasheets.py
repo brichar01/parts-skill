@@ -1,8 +1,12 @@
 """Extract text and images from each part datasheet.
 
-Writes `<chipcode>_textextraction.md` and an `images` directory into every part folder,
-and page renders into a separate directory for review. With --renders-only it writes the
-renders and nothing else, so cleaned extractions and images are never touched.
+Writes `text_extraction.md` into every part folder and keeps the raw `pdfimages` output and
+page renders in a scratch directory for review. With --renders-only it writes the renders and
+nothing else, so a cleaned extraction is never touched.
+
+The raw extraction is a starting point: clean it in place with the rules in
+`references/text-extraction.md`. Keep the scratch directory outside the part folder so raw
+images and renders never become library artifacts.
 """
 
 import argparse
@@ -17,7 +21,7 @@ def parse_args():
     """Return the parsed command line."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("datasheets_dir", type=Path, help="Directory holding one folder per part")
-    parser.add_argument("renders_dir", type=Path, help="Directory for per-page PNG renders")
+    parser.add_argument("renders_dir", type=Path, help="Scratch directory for renders and raw images")
     parser.add_argument("--force", action="store_true", help="Overwrite existing outputs")
     parser.add_argument("--renders-only", action="store_true", help="Write page renders only, never the part folders")
     parser.add_argument("--parts", nargs="+", metavar="CHIPCODE", help="Process only these part folders")
@@ -63,13 +67,13 @@ def main(datasheets_dir, renders_dir, force, renders_only, parts):
         if renders_only:
             print(f"{chipcode}: {render_pages(pdf, renders_dir / chipcode)} renders")
             continue
-        out_md = folder / f"{chipcode}_textextraction.md"
-        images = folder / "images"
-        if out_md.exists() and not force:
+        out_md = folder / "text_extraction.md"
+        images = renders_dir / chipcode / "images"
+        if out_md.exists() and out_md.stat().st_size > 0 and not force:
             print(f"{chipcode}: already extracted, skipped", file=sys.stderr)
             continue
         pages = extract_text(pdf, chipcode, out_md)
-        images.mkdir(exist_ok=True)
+        images.mkdir(parents=True, exist_ok=True)
         subprocess.run(["pdfimages", "-png", "-p", str(pdf), str(images / chipcode)], check=True)
         render_pages(pdf, renders_dir / chipcode)
         count = len(list(images.glob("*.png")))

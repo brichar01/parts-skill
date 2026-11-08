@@ -5,13 +5,6 @@
 #   ~/personal/Personal/electronics/Footprints.md
 # plus the measurement plan for the constants it supplies.
 #
-# Status: partial. The layer, land, mask and naming rules are cited. A few
-# constants remain provisional or unverified: the silk-to-pad clearance (a DRC
-# setting, not a house dimension), paste fractions, and the IPC land-generation
-# toe/heel/side. Appendix B (manufacturer codes) and Table 1 (pattern variants)
-# are referenced by Footprints.md but are not present in the vault, so `_N` in
-# the examples is provisional.
-#
 # The checker resolves every const.* in a footprint.yaml against this file:
 # `unverified` rejects, `provisional` passes with a warning.
 #
@@ -51,7 +44,7 @@ constants:
     basis: clearance used when trimming the silk outline at pads
     source: null
     status: provisional
-    note: "Footprints.md:13 says the overlay must not cross the pads but gives no clearance; this is a DRC setting"
+    note: "Footprints.md:13 says the overlay must not cross the pads but gives no clearance; the DRC setting is accepted"
 
   assembly_line_width:
     value: 0.1
@@ -154,9 +147,9 @@ constants:
     unit: mm
     class: library
     basis: minimum annular ring on through-hole pads
-    source: "../../workspaces/kicad-mcp/candidate-endpoints/geometry-measurement-plan.md:285"
-    status: illustrative
-    note: "not in the house guidelines; from the plan's example ruleset"
+    source: "https://jlcpcb.com/capabilities/Capabilities"
+    status: provisional
+    note: "not in the house guidelines; from manufacturer's design specifications"
 
   paste_ratio:
     value: 1.0
@@ -188,7 +181,7 @@ constants:
     unit: mm
     class: geometry
     basis: arc segmentation budget, added to the tolerance
-    source: "../../workspaces/kicad-mcp/candidate-endpoints/geometry-measurement-plan.md (geometry engine)"
+    source: "../candidate-endpoints/geometry-measurement-plan.md (geometry engine)"
     status: illustrative
 
 rules:

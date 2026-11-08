@@ -358,7 +358,7 @@ def line_text(words, y0, x0, x1):
 
 
 def read_rows(part):
-    """Return the rows of `images/figures.tsv`, or an empty list."""
+    """Return the rows of `figures/figures.tsv`, or an empty list."""
     tsv = part / "figures" / "figures.tsv"
     if not tsv.exists():
         return []
@@ -366,10 +366,21 @@ def read_rows(part):
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
+def reference(row):
+    """Return the figure reference from a manifest row, accepting the old `figure` key."""
+    return (row.get("reference") or row.get("figure") or "").strip()
+
+
+def reference_number(text):
+    """Return a figure number without a leading `Figure`, `Fig.` or `Table` word."""
+    return re.sub(r"^(?:figure|fig\.?|table)\s*", "", str(text).strip(), flags=re.IGNORECASE)
+
+
 def matching_row(rows, page, number):
     """Return the figures.tsv row for a page and figure number."""
+    wanted = reference_number(number)
     for row in rows:
-        if row.get("page", "").strip() == str(page) and row.get("figure", "").strip() == str(number):
+        if row.get("page", "").strip() == str(page) and reference_number(reference(row)) == wanted:
             return row
     return None
 
