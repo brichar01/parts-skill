@@ -1,270 +1,201 @@
 ---
 name: parts-skill
 description: >
-  Turn a component datasheet PDF into a reviewable part folder: a clean
-  page-by-page text extraction, an annotated figure manifest and crops, a
-  compact engineering summary with electrical characteristics, register maps
-  and a review checklist, and a footprint YAML source. Use when asked to
-  extract, clean, summarise, or characterise a component datasheet, or to
-  produce a KiCad footprint source from a PDF.
+  Add one part to the house libraries from its datasheet. Produces a part
+  folder holding the datasheet, a short summary of its usage, absolute maximum
+  ratings and pin descriptions, and image crops of the application circuits and
+  the recommended land pattern; adds the symbol and footprint to the
+  benri-projects KiCad libraries in the house style; and registers the part in
+  the kicad-partslib catalogue. Use when asked to add or document a part, or
+  after identifying a part with another tool.
 ---
 
-# Datasheet extraction
+# Add a part from its datasheet
 
-This skill is the routine for one datasheet PDF. It produces one part folder with four
-reviewable artifacts. The PDF is the source of truth. Every value in every artifact must be
-traceable to a page.
+One datasheet, one part folder, one symbol, one footprint, one catalogue entry. The
+datasheet is the only source.
 
-All paths below are relative to this skill directory. Replace `<C>` with the part code, the
-folder name such as `MCP2221AT-I_ST`.
+Paths are relative to the workspace root, `/home/benri/workspaces/kicad-mcp`. This skill is
+the `parts-skill/` folder inside it. Replace `<pn>` with the orderable part number, which is
+also the folder name, for example `TPS55287RYQR`.
 
-## Review gates
+## Output
 
-The work is gated, one stage at a time. A stage is never started until the user has approved
-the previous gate.
-
-At every gate:
-
-1. Present the artifact or evidence listed under that gate.
-2. State the open questions, assumptions and anything you could not verify.
-3. Stop. Do not run the next stage, do not make speculative fixes, and do not start a later
-   artifact while waiting.
-4. Wait for explicit approval. "Looks good", "approved" or "continue" moves to the next
-   stage. A request for changes returns to the current stage.
-5. After a change, present the affected gate again. Do not advance on an earlier approval.
-
-A general instruction to "extract this PDF" is approval to start at Gate 0 only. It is not
-approval to run through the whole workflow. The first reply is the Gate 0 review.
-
-## Output contract
-
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `parts/<C>/<C>.pdf` | The datasheet. The file name must match the folder name, because every tool assumes `<C>.pdf`. |
-| `parts/<C>/text_extraction.md` | Index of chapter files for a long document, or the clean full extraction for a short one. |
-| `parts/<C>/text/` | Chapter files split from the extraction. Each keeps the original `## Page N` headings. |
-| `parts/<C>/chapters.tsv` | Chapter map used by `tools/split_chapters.py`: file, start page, end page and title. |
-| `parts/<C>/figures/` | Kept figure crops, and `figures.tsv`, the manifest with file, page, reference, name and caption. |
-| `parts/<C>/summary.md` | Overview, electrical characteristics, communications and register map (one line when there is no bus), review checklist. |
-| `parts/<C>/footprint.yaml` | Footprint source in the grammar at `references/footprint-grammar.md`. |
-| `parts/<C>/extraction_report.md` | Optional. Known datasheet defects and unresolved extraction issues, each cited. |
+| `parts/<pn>/<pn>.pdf` | The datasheet, named after the part number. |
+| `parts/<pn>/summary.md` | Usage, absolute maximum ratings and pin descriptions, every value cited to a page. |
+| `parts/<pn>/figures/` | The application circuit and land pattern crops, named for the page they come from. |
+| `kicad-libs/libs/benri-projects/benri-projects.kicad_sym` | The symbol. |
+| `kicad-libs/libs/benri-projects/benri-projects.pretty/<name>.kicad_mod` | The footprint. |
+| kicad-partslib catalogue | The part entry, pointing at both library ids. |
 
-Scratch files (renders, raw `pdfimages` output, backups) live under `.work/<C>/` and are not
-part of the output.
+Those three entries are the whole part folder. Text dumps, page renders, reference layout
+files and backups live under `.work/<pn>/`.
 
-## Before you start
+## Two reviews, nothing in between
 
-1. Parse the orderable part number. The datasheet may cover several voltages, packages or
-   channel counts. Record the fitted variant. The summary and the footprint describe that
-   variant only.
-2. Locate the PDF and read enough of page 1 and the ordering information to identify the
-   datasheet title, manufacturer, document number, revision, package family and pin count.
-   Do not extract or create the part folder yet.
+There are exactly two stops: step 1, before any work, and step 7, at the end. Steps 2 to 6
+run without asking. Do not present intermediate artifacts for approval.
 
-### Gate 0 — confirm the part and variant
+At each stop, present what the step asks for, state the open questions and anything you
+could not verify, then stop and wait. A correction returns to the failing step, not to the
+start.
 
-Before creating the folder or extracting anything, present:
+## 1. Select the part and get the documents (review)
 
-- the requested part code and PDF path
-- the proposed folder name
-- the datasheet title, manufacturer, document number and revision
-- the orderable part number and the fitted variant and package you propose to cover
-- the package family and pin count, when the datasheet states them
-- any mismatch between the requested part, the folder name, the PDF and the orderable number
+1. Parse the orderable part number. A family datasheet covers several voltages, packages or
+   channel counts. Decide which fitted variant this part is, with its package and pin count.
+2. Download the datasheet PDF from the manufacturer. Download the vendor layout guide, land
+   pattern or reference footprint file when the vendor publishes one. Keep the downloads in
+   `~/Downloads` until the gate passes.
+3. Check the download is the right document: the title, document number and revision on
+   page 1 must cover the fitted variant, and the pin count must match the ordering code.
 
-Ask the user to confirm the part and the fitted variant. Stop. Do not create the folder or the
-extraction until the user approves. If the user corrects the part or variant, update the plan
-and present Gate 0 again.
+Present:
 
-After Gate 0 is approved, create the folder and copy the PDF:
+- the requested part number, the proposed folder name and the PDF path
+- the datasheet title, manufacturer, document number, revision and page count
+- the fitted variant and package you propose to cover, and the pin count
+- the supplementary files downloaded, if any
+- any mismatch between the request, the folder name, the PDF and the orderable number
 
-```sh
-C=<PART>
-mkdir -p "parts/$C"
-cp "/path/to/$C.pdf" "parts/$C/$C.pdf"
-```
+Stop. Do not create the folder, extract, or crop anything yet. A general instruction to
+"add this part" or "extract this PDF" approves step 1 only.
 
-If the PDF has another name, rename it to `<C>.pdf`. Then read the reference for the step before
-doing it. Do not work from this summary alone.
-
-## Workflow
-
-### 1. Raw extraction
+After approval:
 
 ```sh
-C=<PART>
-uv run python tools/extract_datasheets.py parts .work --parts "$C"
+pn=<PN>
+mkdir -p "parts/$pn" ".work/$pn"
+cp "~/Downloads/<downloaded>.pdf" "parts/$pn/$pn.pdf"
 ```
 
-This writes `parts/<C>/text_extraction.md` with `pdftotext -layout` output, and puts page
-renders and raw images under `.work/<C>/`. The stdlib tools also run with
-`python3 -I tools/extract_datasheets.py ...`; use `uv run` when the GUI is involved.
+Move any vendor layout file or reference footprint into `.work/<pn>/`.
 
-If the PDF is already extracted and you need to start over, add `--force`. Use
-`--renders-only` to refresh renders without touching a cleaned extraction.
-
-#### Gate 1 — confirm the raw extraction
-
-Present the page count, the number of `## Page N` headings, the raw image count, a short
-sample of page 1, and any tool warning or failure. Ask the user to confirm the source is the
-right document and that cleaning may start. Stop.
-
-### 2. Clean the text extraction
-
-Read `references/text-extraction.md`. Back the extraction up under `.work/<C>/` first.
-
-For a long document, split the extraction by chapter before cleaning it. Author
-`parts/<C>/chapters.tsv` from the datasheet's table of contents, using top-level chapters. A
-chapter that starts mid-page stays with the chapter it follows, so pages are never split in
-two. Then run:
+## 2. Read the datasheet
 
 ```sh
-python3 -I tools/split_chapters.py "parts/$C/text_extraction.md" \
-    "parts/$C/chapters.tsv" --replace
+python3 -I parts-skill/tools/extract_datasheets.py parts .work --parts "$pn"
 ```
 
-This writes `parts/<C>/text/*.md` and replaces `text_extraction.md` with an index. Each chapter
-file keeps the original `## Page N` headings. Run the conservative cleaner, then clean the
-chapter files in place, one chapter at a time:
+This writes `pdftotext -layout` output to `.work/<pn>/text_extraction.md` and 100 dpi page
+renders to `.work/<pn>/page-*.png`. Nothing lands in the part folder. Pass `--force` to
+refresh, or `--renders-only` to refresh the renders alone.
+
+Read, in this order: the ordering information, the absolute maximum ratings, the pin
+configuration and pin functions, the typical application circuit, and the package and land
+pattern drawings. Copy values from these pages and nowhere else.
+
+## 3. Crop the application circuits and land patterns
+
+Read `references/figures.md`. Crop in the GUI, which writes into `parts/<pn>/figures/`:
 
 ```sh
-python3 -I tools/clean_extraction.py "parts/$C/text/"*.md
-python3 -I tools/expand_lists.py "parts/$C/text/"*.md
-python3 -I tools/join_list_continuations.py "parts/$C/text/"*.md
+cd parts-skill
+uv run python tools/crop_gui.py "../parts/$pn" --page 12
 ```
 
-For a short document, edit `text_extraction.md` in place instead and run the same passes on it.
-
-Keep the page headings and page order. Restore tables, headings, columns, symbols and equations.
-Never summarise, reword, or replace text with an image link. If a real datasheet defect or
-unresolved glyph remains, record it in `parts/<C>/extraction_report.md` under `## Known issues`,
-with the page citation.
-
-#### Gate 2 — review the cleaned extraction
-
-Present the chapter list with page ranges and line counts, the page coverage, the tables and
-equations restored, any tables left fenced, any known issues, and the diff size. Name the files
-to review. Ask the user to approve the text before figures begin. Stop.
-
-### 3. Extract and annotate the figures
-
-Read `references/figures.md`. Find the important figures and images, keep them as vector
-crops (`.svg`) where possible or raster crops (`.png`) otherwise, and write
-`parts/<C>/figures/figures.tsv` from `assets/figures.tsv`.
-
-Useful commands:
+Or headless, with the box in pixels of the 100 dpi render:
 
 ```sh
-PDF="parts/$C/$C.pdf"
-
-# Embedded raster images and their page positions, in points.
-python3 -I tools/image_boxes.py "$PDF" --page 12-13
-
-# Inspect a vector page, or write the page SVG for close reading.
-python3 -I tools/pdf_vector_paths.py "$PDF" 12 --stroked --min-points 3
-python3 -I tools/pdf_vector_paths.py "$PDF" 12 --svg-out /tmp/page12.svg
-
-# Find graph frames and curves; --write emits SVG crops and calibrated CSV.
-python3 -I tools/vector_graphs.py "parts/$C" --page 12
-python3 -I tools/vector_graphs.py "parts/$C" --page 10-13 --write
-
-# Interactive crop: page points, SVG or PNG, writes into parts/<C>/figures/.
-uv run python tools/crop_gui.py "parts/$C" --page 12
-
-# Headless PNG crop: the box is in pixels of the 100 dpi render.
-python3 -I tools/crop_figure.py "$PDF" 12 100 200 500 700 "parts/$C/figures/p12_crop.png"
+python3 -I parts-skill/tools/crop_figure.py "parts/$pn/$pn.pdf" 12 100 200 500 700 \
+    "parts/$pn/figures/p12_land_pattern.png"
 ```
 
-For a raster image listed by `image_boxes.py` in points, the `crop_figure.py` box in 100 dpi
-pixels is `point * 100 / 72`.
+Keep two kinds of image, and only these:
 
-#### Gate 3 — review the figure set
+- the typical application circuit, including the external components and their values
+- the vendor's recommended land pattern
 
-Present the manifest as a readable list or table, counts by origin, the captioned figures
-that are missing or deliberately absent, and the crops the user should inspect. Ask the user
-to approve the figure set and annotations before the summary begins. Stop.
+A package drawing is kept only when it is the only place a footprint dimension appears.
+Graphs, characteristics curves, block diagrams, timing diagrams and marketing images are
+not kept.
 
-### 4. Write the summary
+## 4. Write the summary
 
-Read `references/summary.md`. Copy `assets/summary.md` to `parts/<C>/summary.md` and fill it.
-The required sections are Overview, Electrical characteristics, Communications interface and
-register map (one line when there is no bus), and Review checklist.
+Read `references/summary.md`, copy `assets/summary.md` to `parts/<pn>/summary.md` and fill
+it. The three sections are Usage, Absolute maximum ratings and Pins. Every value, bullet and
+table row carries a citation to a PDF page, and every pin in the package has a row.
 
-#### Gate 4 — review the summary
+## 5. Add the symbol and the footprint
 
-Present each section, the citation count, every unresolved `Not stated in the datasheet.`
-item, and the full review checklist. Name the file to review. Ask the user to approve the
-summary before the footprint begins. Stop.
+Read `references/library.md`, then `house-rules/Symbols.md` and
+`house-rules/Footprints.md`. Work against the workspace nightly KiCad (`just base kicad`),
+never the host KiCad. The IPC tools cannot create a blank library item, so create the empty
+symbol and the empty footprint in KiCad's library editors first, saving them into
+`benri-projects`, then build them with `write_symbol_items` and `write_footprint_items` and
+confirm each save by reading it back with `get_symbol_items` and `get_footprint_items`.
 
-### 5. Write the footprint YAML
+The footprint uses the vendor's recommended land pattern. The house courtyard, silk and
+assembly values are in `house/footprint-rules.yaml`.
 
-Read `references/footprint.md`, then the full grammar at
-`references/footprint-grammar.md`. Copy `assets/footprint.yaml` to
-`parts/<C>/footprint.yaml` and characterise the fitted package. Use the house constants in
-`house/footprint-rules.yaml`. Do not emit a `.kicad_mod`; the generator and validator live in
-`kicad-minimal-mcp`.
+## 6. Add the part to the catalogue
 
-#### Gate 5 — review the footprint
+```sh
+partslib part add --set pn=<pn> --set mfn=<manufacturer> --set mfn_pn=<pn> \
+    --set description=<plain description> --set datasheet=<url> \
+    --set schematic=benri-projects:<symbol name> \
+    --set footprint=benri-projects:<footprint name>
+```
 
-Present the package family and generator, the land mode, the number of dimensions observed
-and excepted, every exception and deviation, and the cross-check against the summary's
-package, pin count and land-pattern page. Ask the user to approve the footprint before the
-final checks. Stop.
+`part add` is right for an IC, a connector or anything without a typed library. Use
+`partslib resistor|capacitor|microcontroller add` only when the part belongs to one of those
+catalogues. The catalogue validates `schematic` and `footprint` against the libraries, so
+add the library items first.
 
-### 6. Check the result
+## 7. Verify the result (review)
 
-- Count pages. `pdfinfo "parts/$C/$C.pdf"` reports `Pages:`. The extraction or its chapter
-  files must hold exactly that many `## Page N` headings, numbered 1 to N, and
-  `chapters.tsv` must cover every page exactly once.
-- Check the figure manifest. Every row names an existing file. Every kept SVG or PNG has a
-  row. Every package drawing, pinout, block diagram, graph and application circuit is either
-  kept or deliberately absent with a reason.
-- Check the summary. Every row and bullet has a citation. Every cited page exists. Every value
-  appears on the page it cites, or is written as `Not stated in the datasheet.`
-- Check the footprint against the summary. Package, pin count, land-pattern page and fitted
-  variant agree. Every dimension has a source, and either an `observe` expression or an
-  `exception`.
-- Read the review checklist by eye. It is the section a later reviewer relies on.
-- Run the tool tests after changing a tool:
+Run each check and present the output.
 
-  ```sh
-  uv run pytest
-  ```
+1. The documents. `pdfinfo "parts/$pn/$pn.pdf"` reports the page count you presented in
+   step 1. `ls "parts/$pn"` holds exactly `<pn>.pdf`, `summary.md` and `figures/`.
+2. The figures. Every file in `figures/` is an application circuit, a land pattern or a
+   package drawing that a footprint dimension depends on. Each opens, and its name says
+   which page it came from. Nothing is a graph or a block diagram.
+3. The summary. It has the three sections. Every citation points at an existing page. Every
+   absolute maximum in the datasheet appears, and every pin number appears once. Read the
+   absolute maximum table and the pin table on the render and confirm the values by eye.
+4. The symbol. `partslib kicad part <pn>` returns the symbol id, and the symbol carries a
+   body and every pin. The name and fields follow `Symbols.md`.
+5. The footprint. The name follows `Footprints.md`, the pads match the recommended land
+   pattern, and the courtyard is 0.25 mm beyond the body and pads. Compare it against the
+   land pattern crop.
+6. The catalogue. `partslib kicad categories` lists the part under `Parts`, and
+   `partslib kicad parts 4` carries `symbolIdStr`. Open it in the Symbol Chooser of the
+   nightly and confirm the symbol resolves with its body and pins.
+7. The working tree. `git -C kicad-libs status --short` shows the new footprint file and the
+   changed symbol library, and nothing else.
 
-#### Gate 6 — final acceptance
-
-Present the check results, the residual warnings, and any item that still needs a human
-decision. Ask the user to accept the part or return to a named stage. Stop. Do not mark the
-part complete until the user accepts.
+Present the checks, the residual warnings, and anything a human still has to decide. Ask
+the user to accept the part or return to a named step. Stop.
 
 ## Hard rules
 
-- **Stop at every gate.** The workflow is not a batch job. One stage, one review, one approval.
-- **Page N is PDF page N.** Never renumber, merge or move pages. Every citation and every
-  summary link depends on this.
-- **Never split a page across chapter files.** A chapter that starts mid-page stays with the
-  chapter it follows. The index and `chapters.tsv` cover every page exactly once.
-- **Cite every value.** Use the datasheet's own section, table, figure or equation number in
-  the label, for example `([Table 4-1, p. 3](<C>.pdf#page=3))`.
-- **Do not invent.** If a reviewer needs a value the datasheet does not state, write
-  `Not stated in the datasheet.` If you derive a value, show the derivation in the same cell.
+- **Two stops only.** Step 1 and step 7. Do not present intermediate work for approval.
+- **Page N is PDF page N.** Never renumber, merge or move pages. Every citation depends on
+  it.
+- **Cite every value.** Use the datasheet's own table, figure or section number in the
+  label, for example `([Table 6-1, p. 9](<pn>.pdf#page=9))`.
+- **Do not invent.** If the datasheet does not state a value, write
+  `Not stated in the datasheet.` If you derive a value, show the derivation in the same
+  cell.
 - **The fitted variant only.** State which variant the summary and footprint describe.
-- **No board context.** Name no board, designator, net or application. State each requirement
-  in the datasheet's terms.
+- **No board context.** Name no board, designator, net or application. State each
+  requirement in the datasheet's terms.
 - **Copy values exactly.** Keep the printed number and unit. Use `µ`, `Ω`, `°C`, `±` and a
   space between number and unit. Do not round.
-- **Keep the part folder clean.** Raw images, renders and backups go under `.work/`.
+- **Keep the part folder to three entries.** Everything else goes under `.work/<pn>/`.
+- **Use the workspace nightly.** Never the host KiCad, for authoring or for verification.
 
 ## Reference map
 
 | Read | When |
 |---|---|
-| `references/text-extraction.md` | Before cleaning `text_extraction.md` |
-| `references/figures.md` | Before cropping or writing `figures.tsv` |
 | `references/summary.md` | Before writing `summary.md` |
-| `references/footprint.md` | Before writing `footprint.yaml` |
-| `references/footprint-grammar.md` | Before authoring or checking a footprint |
-| `house/footprint-rules.yaml` | Before resolving a `const.*` value |
+| `references/figures.md` | Before cropping or naming a figure |
+| `references/library.md` | Before creating the symbol and the footprint |
 | `assets/summary.md` | As the summary skeleton |
-| `assets/figures.tsv` | As the manifest header |
-| `assets/footprint.yaml` | As the footprint skeleton |
+| `house/footprint-rules.yaml` | Before setting a footprint distance |
+| `house-rules/Symbols.md` | Before naming or filling in the symbol |
+| `house-rules/Footprints.md` | Before naming or drawing the footprint |

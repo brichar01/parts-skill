@@ -1,7 +1,7 @@
 [project]
 name = "parts-skill"
 version = "0.1.0"
-description = "Datasheet extraction skill: clean text, annotated figures, summary, footprint YAML"
+description = "Datasheet skill: part folder with summary and figure crops, symbol and footprint"
 requires-python = ">=3.10"
 dependencies = [
     "pycairo>=1.29.2",

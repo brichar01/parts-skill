@@ -1,9 +1,8 @@
 """Write a selected region of a datasheet page as SVG or PNG.
 
-The SVG comes from `pdf_vector_paths.crop_page_svg`, the same geometry `vector_graphs.py`
-uses, so an interactive crop and an automatic one are the same file. The PNG is that SVG
-rasterised through librsvg and cairo at the requested resolution, so both formats always
-show the same pixels.
+The SVG comes from `pdf_vector_paths.crop_page_svg`, so the crop is taken from the page
+geometry rather than from a raster. The PNG is that SVG rasterised through librsvg and cairo
+at the requested resolution, so both formats always show the same pixels.
 """
 
 import sys

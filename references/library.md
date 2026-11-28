@@ -1,0 +1,90 @@
+# Library brief
+
+Three things get created from one datasheet: a symbol, a footprint, and a catalogue entry
+that points at both. The house rules are `house-rules/Symbols.md` and
+`house-rules/Footprints.md`. Read them first. This page only says how to apply them with
+the tools at hand.
+
+Both library items live in `kicad-libs/libs/benri-projects/`:
+
+```text
+benri-projects.kicad_sym                  symbol library, one entry per part
+benri-projects.pretty/<name>.kicad_mod    one file per footprint
+```
+
+Work against the workspace nightly KiCad (`just base kicad`), never the host KiCad. The IPC
+tools cannot create a blank library item or register a library, so the blank item and the
+name are made by hand in KiCad's library editors. Everything inside the item is then written
+through the MCP tools.
+
+## Symbol
+
+1. **Name it.** `[ManufacturerCode]-[BasePartNumber][_Variant]`, for example `TI-TPS55287`.
+   The code is a 4 to 7 character manufacturer abbreviation, and the base part number drops
+   order-only suffixes such as reel or tray codes.
+2. **Create it blank.** In the KiCad symbol editor, create the symbol in `benri-projects`
+   under that name and save.
+3. **Set the fields by hand.** The IPC API refuses field create and update, so Reference,
+   Value, Footprint, Datasheet, Description, Keywords and any manufacturer fields are typed
+   into the symbol editor. `Value` is the orderable part number. `Footprint` defaults to
+   `benri-projects:<footprint name>`. `Datasheet` is the URL, not the local PDF.
+4. **Draw with the tool.** Build pins and graphics with `write_symbol_items`, in the shape
+   `get_symbol_items` returns. Pins carry the name, the number, the electrical type and the
+   graphic style from the pin table. Put the body in one rectangle, power and ground on the
+   sides the house symbols use, and the pin names inside.
+5. **Read it back.** Saving regenerates every child item UUID, so re-read the symbol before
+   the next edit and confirm the pin count, the pin numbers and the body.
+
+Fill the pin table from the datasheet, not from the footprint. Alternate functions go in the
+pin name or as alternate pin modes.
+
+## Footprint
+
+1. **Pick the land pattern.** Use the vendor's recommended land pattern, cited to its page.
+   Only when the datasheet prints none, build an IPC land pattern and say so. Pad designators
+   are numbers.
+2. **Name it.** Generic parts follow IPC-7351B,
+   `PACKAGEFAMILY_[pitch]P[body]X[length]X[height]_[pins][density]`, for example
+   `QFN_50P500X400X80_29ST355X255`. Manufacturer-specific parts follow
+   `[ManufacturerCode]-[MFRPackageCode][-Variation]_[Density]`, for example
+   `TI-DBV0006A_R`.
+3. **Create it blank.** In the KiCad footprint editor, create the footprint in
+   `benri-projects` under that name and save.
+4. **Draw with the tool.** Build pads and graphics with `write_footprint_items`, in the shape
+   `get_footprint_items` returns. The numbers come from the land pattern crop in
+   `parts/<pn>/figures/`.
+5. **Apply the house layers.** The courtyard is the body and pads plus 0.25 mm, with a
+   0.05 mm line. The silk outline follows the maximum body dimensions at 0.2 mm and clears
+   the pads. The assembly outline excludes lead protrusions and uses 0.1 mm. Add the 1 mm
+   centre cross at 0.1 mm and the pin 1 marker. Solder mask expansion is the rule value, not
+   zero. Orientation is IPC-7351.
+6. **Description.** Start with the package type and pin count, then the manufacturer package
+   code and the land pattern source.
+7. **Read it back.** Confirm the pad count, the pad sizes and the pitch against the crop.
+
+Settings that are per-library rather than per-footprint stay as they are.
+
+## Catalogue entry
+
+The catalogue validates `schematic` and `footprint` against the two libraries, so add both
+library items first.
+
+```sh
+partslib part add --set pn=<pn> --set mfn=<manufacturer> --set mfn_pn=<pn> \
+    --set description=<package and function> --set datasheet=<url> \
+    --set schematic=benri-projects:<symbol name> \
+    --set footprint=benri-projects:<footprint name>
+```
+
+`part` holds the fields every catalogue entry shares. Use `part` for an IC, a connector or
+anything else without a typed catalogue, and `resistor`, `capacitor` or
+`microcontroller` only when the part belongs to one of those. `part filter '{"type":"part"}`
+lists the untyped entries, which is what category 4 of the KiCad library serves.
+
+Check the result the way KiCad sees it:
+
+```sh
+partslib kicad categories
+partslib kicad parts 4
+partslib kicad part <pn>
+```

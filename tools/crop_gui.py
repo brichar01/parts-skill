@@ -42,8 +42,8 @@ HINT_MARGIN = 12
 BACKGROUND = (0.45, 0.45, 0.45)
 # GTK's 500 ms default pops the long canvas and button hints up almost immediately.
 TOOLTIP_TIMEOUT_MS = 3000
-COLLECTION_ROOT = Path(__file__).resolve().parents[1]
-PARTS_DIR = COLLECTION_ROOT / "parts"
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+PARTS_DIR = WORKSPACE_ROOT / "parts"
 
 
 def parse_args():

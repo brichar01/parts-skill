@@ -3,10 +3,9 @@
 # Merged from the personal hardware guidelines:
 #   ~/personal/Personal/electronics/Hardware Guidelines.md
 #   ~/personal/Personal/electronics/Footprints.md
-# plus the measurement plan for the constants it supplies.
 #
-# The checker resolves every const.* in a footprint.yaml against this file:
-# `unverified` rejects, `provisional` passes with a warning.
+# The values to apply when drawing a footprint by hand: `cited` is taken straight from the
+# house documents, `provisional` is a working value used where the documents give none.
 #
 # `source` paths are `~/...` for the personal vault and repo-relative otherwise.
 version: 1
@@ -138,7 +137,7 @@ constants:
     value: N
     unit: code
     class: naming
-    source: "~/personal/Personal/electronics/Footprints.md:49-55"
+    source: "~/personal/Personal/electronics/Footprints.md:70-79"
     status: provisional
     note: "Table 1 is absent; the generic examples use N and S, the manufacturer-specific example uses R. N is provisional."
 
@@ -247,13 +246,15 @@ rules:
   naming:
     generic:
       standard: [IPC-7351B, IPC-7251]
-      format: "[PackageFamily][Pitch]P[BodyWidth]X[BodyLength]X[Height]-[PinQuantity][PatternVariant]"
+      format: "[PackageFamily]_[Pitch]P[BodyWidth]X[BodyLength]X[Height]_[PinQuantity][PatternVariant]"
+      case_code: imperial
+      height: 0.01 mm
       thermal_suffix: "T[length]X[width]"
       examples:
-        - RESC1005X04S
-        - QFN50P350X350X100-19N
-        - QFN50P500X400X80-29ST355X255
-      source: "~/personal/Personal/electronics/Footprints.md:41-59"
+        - RESC_0402X35_N
+        - QFN_50P350X350X100_19N
+        - QFN_50P500X400X80_29ST355X255
+      source: "~/personal/Personal/electronics/Footprints.md:63-88"
     manufacturer_specific:
       format: "[ManufacturerCode]-[MFRPackageCode][-Variation]_[PatternVariant]"
       example: TI-DBV0006A_R

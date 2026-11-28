@@ -3,16 +3,15 @@
 A PDF keeps line art as drawing operators, not as pixels. `pdftocairo -svg` turns a page into
 SVG, which is XML text, and this module parses that text back into paths with page coordinates.
 It expands a `<use>` of a reused figure group, the way Poppler stores a graph drawn once and
-placed several times, and skips glyph outlines. Use it to inspect graphs, schematics, table
-rules and package drawings, or as the low-level reader for `vector_graphs.py`.
+placed several times, and skips glyph outlines. Use it to inspect schematics, table rules and
+package drawings, or as the low-level reader behind the crop tools.
 
 The SVG text is glyph outlines, not characters. Pair it with `pdftotext -bbox` (also exposed
 here) when the labels matter.
 
 This module also owns the crop geometry. `pdftocairo` keeps the full page size when given a
 crop and centres the drawn content on it, so a cropped SVG needs its root viewBox rewritten.
-Both `vector_graphs.py` and the interactive crop tool go through `crop_page_svg`, so their
-output is identical by construction.
+Every crop tool goes through `crop_page_svg`, so their output is identical by construction.
 """
 
 import argparse
@@ -160,8 +159,8 @@ def crop_page_svg(pdf, page, box, page_pt=None):
     if page_pt is None:
         page_pt = page_box(page_svg(pdf, page))[2:]
     left, top, right, bottom = clamp_box(box, *page_pt)
-    # Round the origin and the size, the way `vector_graphs` always has, so existing crops keep
-    # their exact boxes. The returned crop is what a caller must draw to stay truthful.
+    # Round the origin and the size, so a crop taken from the same boxes lands on the same
+    # coordinates every time. The returned crop is what a caller must draw to stay truthful.
     crop = (int(round(left)), int(round(top)),
             max(1, int(round(right - left))), max(1, int(round(bottom - top))))
     return centered_crop_svg(page_svg(pdf, page, crop), page_pt[0], page_pt[1], crop), crop

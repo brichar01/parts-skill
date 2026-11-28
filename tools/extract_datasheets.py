@@ -1,12 +1,11 @@
-"""Extract text and images from each part datasheet.
+"""Extract reading text and page renders from each part datasheet.
 
-Writes `text_extraction.md` into every part folder and keeps the raw `pdfimages` output and
-page renders in a scratch directory for review. With --renders-only it writes the renders and
-nothing else, so a cleaned extraction is never touched.
+Everything lands in the scratch directory: `text_extraction.md` holds the layout text with one
+heading per page, plus the raw `pdfimages` output and the page renders. The part folder is
+never written, because the folder keeps only the PDF, the summary and the figure crops.
 
-The raw extraction is a starting point: clean it in place with the rules in
-`references/text-extraction.md`. Keep the scratch directory outside the part folder so raw
-images and renders never become library artifacts.
+With --renders-only the text is skipped, so a scratch extraction can be kept while the
+renders are refreshed.
 """
 
 import argparse
@@ -23,7 +22,7 @@ def parse_args():
     parser.add_argument("datasheets_dir", type=Path, help="Directory holding one folder per part")
     parser.add_argument("renders_dir", type=Path, help="Scratch directory for renders and raw images")
     parser.add_argument("--force", action="store_true", help="Overwrite existing outputs")
-    parser.add_argument("--renders-only", action="store_true", help="Write page renders only, never the part folders")
+    parser.add_argument("--renders-only", action="store_true", help="Write page renders only, never the text")
     parser.add_argument("--parts", nargs="+", metavar="CHIPCODE", help="Process only these part folders")
     return parser.parse_args()
 
@@ -67,8 +66,9 @@ def main(datasheets_dir, renders_dir, force, renders_only, parts):
         if renders_only:
             print(f"{chipcode}: {render_pages(pdf, renders_dir / chipcode)} renders")
             continue
-        out_md = folder / "text_extraction.md"
+        out_md = renders_dir / chipcode / "text_extraction.md"
         images = renders_dir / chipcode / "images"
+        out_md.parent.mkdir(parents=True, exist_ok=True)
         if out_md.exists() and out_md.stat().st_size > 0 and not force:
             print(f"{chipcode}: already extracted, skipped", file=sys.stderr)
             continue
