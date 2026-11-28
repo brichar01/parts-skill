@@ -130,6 +130,11 @@ confirm each save by reading it back with `get_symbol_items` and `get_footprint_
 The footprint uses the vendor's recommended land pattern. The house courtyard, silk and
 assembly values are in `house/footprint-rules.yaml`.
 
+Before moving on, export both items as SVG with the nightly's `kicad-cli`, rasterise them and
+read the pictures back. Nothing on one layer may overlap anything else on that layer: no
+field over a pin number, no pin name across the body, no designator over a pad. The
+commands and the checklist are in `references/library.md`.
+
 ## 6. Add the part to the catalogue
 
 ```sh
@@ -156,11 +161,14 @@ Run each check and present the output.
 3. The summary. It has the three sections. Every citation points at an existing page. Every
    absolute maximum in the datasheet appears, and every pin number appears once. Read the
    absolute maximum table and the pin table on the render and confirm the values by eye.
-4. The symbol. `partslib kicad part <pn>` returns the symbol id, and the symbol carries a
-   body and every pin. The name and fields follow `Symbols.md`.
-5. The footprint. The name follows `Footprints.md`, the pads match the recommended land
-   pattern, and the courtyard is 0.25 mm beyond the body and pads. Compare it against the
-   land pattern crop.
+4. The symbol. The plot from `references/library.md` reads clean at 300 dpi: no field, pin
+   name or pin number overlaps another graphic on its layer. `partslib kicad part <pn>`
+   returns the symbol id, and the symbol carries a body and every pin. The name and fields
+   follow `Symbols.md`.
+5. The footprint. Its plot reads clean the same way: silk clears the pads and the courtyard,
+   the fields clear each other and the pads, and the pin 1 marker clears the pin numbers.
+   The name follows `Footprints.md`, the pads match the recommended land pattern, and the
+   courtyard is 0.25 mm beyond the body and pads. Compare it against the land pattern crop.
 6. The catalogue. `partslib kicad categories` lists the part under `Parts`, and
    `partslib kicad parts 4` carries `symbolIdStr`. Open it in the Symbol Chooser of the
    nightly and confirm the symbol resolves with its body and pins.

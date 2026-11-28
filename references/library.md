@@ -64,6 +64,51 @@ pin name or as alternate pin modes.
 
 Settings that are per-library rather than per-footprint stay as they are.
 
+## Plot them and read them back
+
+Both items are checked as pictures before they go in the catalogue. Overlapping text is the
+usual defect: a field over a pin number, a pin name over the body edge, a designator over a
+pad. Reading the item back as data does not show it.
+
+The KiCad MCP edits the open library item but does not plot one, so export the SVG with the
+nightly's `kicad-cli` in the same dev shell. The container sees the libraries under
+`/opt/kicad/libs/benri-projects` and the host's `/tmp/kicad` under `/tmp/kicad`, so the plots
+survive the container:
+
+```sh
+just base shell /install/bin/kicad-cli sym export svg \
+    /opt/kicad/libs/benri-projects/benri-projects.kicad_sym \
+    --symbol <symbol name> --output /tmp/kicad/plot/<pn>
+
+just base shell /install/bin/kicad-cli fp export svg \
+    /opt/kicad/libs/benri-projects/benri-projects.pretty \
+    --fp <footprint name> --output /tmp/kicad/plot/<pn>
+```
+
+Rasterise each SVG and open the PNG:
+
+```sh
+mkdir -p ".work/$pn/plot"
+rsvg-convert -d 300 -p 300 "/tmp/kicad/plot/$pn/<name>.svg" \
+    -o ".work/$pn/plot/<name>.png"
+```
+
+Look at the picture. Two graphics on the same layer may not overlap, and text may not sit on
+top of a line, a pad or another text:
+
+- Symbol: the Reference, Value and Description fields clear the body and each other. Pin
+  names stand inside the body without crossing the outline, and pin numbers sit outside it
+  without touching the pin line or a neighbouring number. A text that is wider than its pin
+  pitch is a defect even when nothing overlaps.
+- Footprint: silk clears the pads, the mask openings and the courtyard. The Reference and
+  Value sit on the assembly layer beside the body, not over a pad and not over each other.
+  The pin 1 marker clears the pads and the pin numbers. The centre cross stays inside the
+  body and clear of any field. Silk does not cross silk.
+- Both: every layer that carries more than one graphic has no two of them overlapping. Fix
+  the item through the MCP, save, plot again, and look again.
+
+Delete the plots when the check passes. `.work/` is scratch.
+
 ## Catalogue entry
 
 The catalogue validates `schematic` and `footprint` against the two libraries, so add both
