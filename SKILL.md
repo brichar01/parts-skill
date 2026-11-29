@@ -1,209 +1,153 @@
 ---
 name: parts-skill
-description: >
-  Add one part to the house libraries from its datasheet. Produces a part
-  folder holding the datasheet, a short summary of its usage, absolute maximum
-  ratings and pin descriptions, and image crops of the application circuits and
-  the recommended land pattern; adds the symbol and footprint to the
-  benri-projects KiCad libraries in the house style; and registers the part in
-  the kicad-partslib catalogue. Use when asked to add or document a part, or
-  after identifying a part with another tool.
+description: Add one part from its datasheet: figure snips, KiCad symbol and footprint, FluidCAD 3D model, and the parts catalogue entry, all in the house style.
 ---
 
-# Add a part from its datasheet
+# Add a part
 
-One datasheet, one part folder, one symbol, one footprint, one catalogue entry. The
-datasheet is the only source.
+One orderable part number `<pn>`, one datasheet at `parts/<pn>/<pn>.pdf`, five outputs: snips,
+symbol, footprint, model, catalogue entry. The datasheet is the only source, and page N is PDF
+page N. KiCad work runs on the workspace nightly (`just base kicad`), never the host KiCad.
+Library contents go through the KiCad MCP, the model through the FluidCAD MCP; if a tool does
+not answer, stop and say which.
 
-Paths are relative to the workspace root, `/home/benri/workspaces/kicad-mcp`. This skill is
-the `parts-skill/` folder inside it. Replace `<pn>` with the orderable part number, which is
-also the folder name, for example `TPS55287RYQR`.
+## Snips
 
-## Output
+`parts/<pn>/figures/p<page>_<slug>.svg`, or `.png` for a scan. Three kinds only:
 
-| Path | What it is |
-|---|---|
-| `parts/<pn>/<pn>.pdf` | The datasheet, named after the part number. |
-| `parts/<pn>/summary.md` | Usage, absolute maximum ratings and pin descriptions, every value cited to a page. |
-| `parts/<pn>/figures/` | The application circuit and land pattern crops, named for the page they come from. |
-| `kicad-libs/libs/benri-projects/benri-projects.kicad_sym` | The symbol. |
-| `kicad-libs/libs/benri-projects/benri-projects.pretty/<name>.kicad_mod` | The footprint. |
-| kicad-partslib catalogue | The part entry, pointing at both library ids. |
+- typical application circuit, with every external component and its value
+- recommended land pattern, showing every dimension the footprint uses
+- package drawing, only when a body dimension is printed nowhere else
 
-Those three entries are the whole part folder. Text dumps, page renders, reference layout
-files and backups live under `.work/<pn>/`.
+Crop them from the PDF with any viewer, at the page's own geometry: vector crops for vector
+artwork, raster only for a scanned page. Graphs, curves, block diagrams and timing diagrams
+are not kept.
 
-## Two reviews, nothing in between
+## Symbol
 
-There are exactly two stops: step 1, before any work, and step 7, at the end. Steps 2 to 6
-run without asking. Do not present intermediate artifacts for approval.
+`kicad-libs/libs/benri-projects/benri-projects.kicad_sym`, one entry per part.
 
-At each stop, present what the step asks for, state the open questions and anything you
-could not verify, then stop and wait. A correction returns to the failing step, not to the
-start.
+Name it with the manufacturer code, a hyphen, the base part number: `TI-TPS55287`. The code
+is 4 to 7 characters; drop order-only suffixes (reel, tray); add `_Variant` only when needed.
 
-## 1. Select the part and get the documents (review)
+House style:
 
-1. Parse the orderable part number. A family datasheet covers several voltages, packages or
-   channel counts. Decide which fitted variant this part is, with its package and pin count.
-2. Download the datasheet PDF from the manufacturer. Download the vendor layout guide, land
-   pattern or reference footprint file when the vendor publishes one. Keep the downloads in
-   `~/Downloads` until the gate passes.
-3. Check the download is the right document: the title, document number and revision on
-   page 1 must cover the fitted variant, and the pin count must match the ordering code.
+- 100 mil pin pitch on the 50 mil grid, imperial only
+- one rectangle for the body, pin names inside and pin numbers outside, power and ground on
+  the sides the existing house symbols use
+- pin electrical type and graphic style from the datasheet pin table
+- Value is the orderable part number, Footprint `benri-projects:<footprint>`, Datasheet the
+  URL rather than the local PDF; Description, Keywords and Footprint filters filled
+- Reference and Value clear of the body and of each other, hidden fields below them; set the
+  positions in the create call, because IPC cannot move a field afterwards
+- passives carry Value, Tolerance, Power and Temperature Coefficient as relevant; capacitors
+  add Voltage Rating and Capacitor Type; chip parts use imperial case codes
 
-Present:
+`create_library_symbol` (refuses an existing name), then `open_library_item`, then
+`write_symbol_items`, then read back with `get_symbol_items`.
 
-- the requested part number, the proposed folder name and the PDF path
-- the datasheet title, manufacturer, document number, revision and page count
-- the fitted variant and package you propose to cover, and the pin count
-- the supplementary files downloaded, if any
-- any mismatch between the request, the folder name, the PDF and the orderable number
+## Footprint
 
-Stop. Do not create the folder, extract, or crop anything yet. A general instruction to
-"add this part" or "extract this PDF" approves step 1 only.
+`kicad-libs/libs/benri-projects/benri-projects.pretty/<name>.kicad_mod`.
 
-After approval:
+A manufacturer-specific footprint is the manufacturer code, the MFR package code and the
+density letter, for example `TI-DBV0006A_R`; replace spaces with underscores, and use the
+part number when there is no package code. A generic one is family, imperial case or pitch,
+body, height in 0.01 mm, pin count and density, for example `RESC_0402X35_N`. The description
+starts with the package type and pin count.
+
+Land pattern and style:
+
+- the vendor's recommended land pattern, numbered pads, IPC-7351 zero orientation
+- silk: maximum body dimensions, 0.2 mm line, not over pads (keep 0.15 mm clear), visible
+  after placement; 0.5 mm pin 1 dot, 1.0 mm on connectors
+- assembly: maximum dimensions excluding lead protrusions, 0.1 mm line; designator centred,
+  Arial, 1.0 mm high; 0.5 mm pin 1 dot
+- centre: two intersecting lines 1.0 mm long and 0.1 mm wide on the Component Center layer
+- courtyard: body and pads plus 0.25 mm excess, 0.05 mm line
+- mask: rule expansion, never 0; keep solder mask dams at least 0.10 mm, reducing expansion
+  to 0.07 mm where needed
+- 3D Body layer: body, leads, terminals and pads
+- no board shape on a footprint
+
+Where the datasheet is silent: annular ring at least 0.15 mm, paste ratio 1.0 (0.5 on a
+thermal pad), roundrect radius 0.25 of the short axis.
+
+The nightly's footprint editor makes the blank: File > New Footprint, which reports
+`benri-projects:Untitled`. Write every item with `write_footprint_items` and `save: false`,
+then `save_footprint_as` with `library="benri-projects"`. Saving the placeholder would create
+an `Untitled` entry or raise the Save As dialog, so the tool refuses. The save writes a copy:
+reopen with `open_library_item` before editing again, and confirm with `get_footprint_items`.
+
+## Model
+
+`kicad-libs/cad/<name>.part.js`, exported to
+`kicad-libs/libs/benri-projects/benri-projects.3dshapes/<name>.step`.
+
+Author it through the FluidCAD MCP against the running `cad` workspace, in millimetres,
+centred on the footprint origin, Z up, `z = 0` at the board surface. Use one `part()` per
+material so the colours survive the export. Sketch each block on its own offset plane:
+`extrude()` fuses with anything it touches, so a later `translate()` drags the accumulated
+body with it.
 
 ```sh
-pn=<PN>
-mkdir -p "parts/$pn" ".work/$pn"
-cp "~/Downloads/<downloaded>.pdf" "parts/$pn/$pn.pdf"
+cd kicad-libs/cad
+node node_modules/.bin/fluidcad export step -w . -e <name>.part.js -o 3dshapes/<name>.step
+cp 3dshapes/<name>.step ../libs/benri-projects/benri-projects.3dshapes/
 ```
 
-Move any vendor layout file or reference footprint into `.work/<pn>/`.
-
-## 2. Read the datasheet
+Take the outline and the feature positions from the package drawing, not the footprint. Check
+it by drawing top, front and right and comparing against the snips:
 
 ```sh
-python3 -I parts-skill/tools/extract_datasheets.py parts .work --parts "$pn"
+for p in top front right; do
+    node node_modules/.bin/fluidcad export svg -w . -e <name>.part.js --plane $p \
+        -o /tmp/kicad/plot/$p.svg
+    rsvg-convert -d 2400 -p 2400 /tmp/kicad/plot/$p.svg -o /tmp/kicad/plot/$p.png
+done
 ```
 
-This writes `pdftotext -layout` output to `.work/<pn>/text_extraction.md` and 100 dpi page
-renders to `.work/<pn>/page-*.png`. Nothing lands in the part folder. Pass `--force` to
-refresh, or `--renders-only` to refresh the renders alone.
+Attach it with `write_footprint_models`, `lib_id="benri-projects:<name>"` and an absolute
+`filename`. Do it after the last footprint save: a KiCad save rewrites the file from the
+editor's copy and drops the model. `get_footprint_models` reads it back, and `missing_files`
+names a path that does not exist.
 
-Read, in this order: the ordering information, the absolute maximum ratings, the pin
-configuration and pin functions, the typical application circuit, and the package and land
-pattern drawings. Copy values from these pages and nowhere else.
-
-## 3. Crop the application circuits and land patterns
-
-Read `references/figures.md`. Crop in the GUI, which writes into `parts/<pn>/figures/`:
-
-```sh
-cd parts-skill
-uv run python tools/crop_gui.py "../parts/$pn" --page 12
-```
-
-Or headless, with the box in pixels of the 100 dpi render:
-
-```sh
-python3 -I parts-skill/tools/crop_figure.py "parts/$pn/$pn.pdf" 12 100 200 500 700 \
-    "parts/$pn/figures/p12_land_pattern.png"
-```
-
-Keep two kinds of image, and only these:
-
-- the typical application circuit, including the external components and their values
-- the vendor's recommended land pattern
-
-A package drawing is kept only when it is the only place a footprint dimension appears.
-Graphs, characteristics curves, block diagrams, timing diagrams and marketing images are
-not kept.
-
-## 4. Write the summary
-
-Read `references/summary.md`, copy `assets/summary.md` to `parts/<pn>/summary.md` and fill
-it. The three sections are Usage, Absolute maximum ratings and Pins. Every value, bullet and
-table row carries a citation to a PDF page, and every pin in the package has a row.
-
-## 5. Add the symbol and the footprint
-
-Read `references/library.md`, then `house-rules/Symbols.md` and
-`house-rules/Footprints.md`. Work against the workspace nightly KiCad (`just base kicad`),
-never the host KiCad. The IPC tools cannot create a blank library item, so create the empty
-symbol and the empty footprint in KiCad's library editors first, saving them into
-`benri-projects`, then build them with `write_symbol_items` and `write_footprint_items` and
-confirm each save by reading it back with `get_symbol_items` and `get_footprint_items`.
-
-The footprint uses the vendor's recommended land pattern. The house courtyard, silk and
-assembly values are in `house/footprint-rules.yaml`.
-
-Before moving on, export both items as SVG with the nightly's `kicad-cli`, rasterise them and
-read the pictures back. Nothing on one layer may overlap anything else on that layer: no
-field over a pin number, no pin name across the body, no designator over a pad. The
-commands and the checklist are in `references/library.md`.
-
-## 6. Add the part to the catalogue
+## Parts DB
 
 ```sh
 partslib part add --set pn=<pn> --set mfn=<manufacturer> --set mfn_pn=<pn> \
-    --set description=<plain description> --set datasheet=<url> \
-    --set schematic=benri-projects:<symbol name> \
-    --set footprint=benri-projects:<footprint name>
+    --set description=<package and function> --set datasheet=<url> \
+    --set schematic=benri-projects:<symbol> --set footprint=benri-projects:<footprint>
 ```
 
-`part add` is right for an IC, a connector or anything without a typed library. Use
-`partslib resistor|capacitor|microcontroller add` only when the part belongs to one of those
-catalogues. The catalogue validates `schematic` and `footprint` against the libraries, so
-add the library items first.
+Use `part` for an IC, a connector or anything untyped, and `resistor`, `capacitor` or
+`microcontroller` only for those catalogues. The catalogue validates both library ids, so add
+them first. Check with `partslib kicad categories`, `partslib kicad parts 4` and
+`partslib kicad part <pn>`.
 
-## 7. Verify the result (review)
+## Check
 
-Run each check and present the output.
+Export both items as SVG with the nightly's `kicad-cli` in `just base shell`, rasterise at
+300 dpi and look:
 
-1. The documents. `pdfinfo "parts/$pn/$pn.pdf"` reports the page count you presented in
-   step 1. `ls "parts/$pn"` holds exactly `<pn>.pdf`, `summary.md` and `figures/`.
-2. The figures. Every file in `figures/` is an application circuit, a land pattern or a
-   package drawing that a footprint dimension depends on. Each opens, and its name says
-   which page it came from. Nothing is a graph or a block diagram.
-3. The summary. It has the three sections. Every citation points at an existing page. Every
-   absolute maximum in the datasheet appears, and every pin number appears once. Read the
-   absolute maximum table and the pin table on the render and confirm the values by eye.
-4. The symbol. The plot from `references/library.md` reads clean at 300 dpi: no field, pin
-   name or pin number overlaps another graphic on its layer. `partslib kicad part <pn>`
-   returns the symbol id, and the symbol carries a body and every pin. The name and fields
-   follow `Symbols.md`.
-5. The footprint. Its plot reads clean the same way: silk clears the pads and the courtyard,
-   the fields clear each other and the pads, and the pin 1 marker clears the pin numbers.
-   The name follows `Footprints.md`, the pads match the recommended land pattern, and the
-   courtyard is 0.25 mm beyond the body and pads. Compare it against the land pattern crop.
-6. The catalogue. `partslib kicad categories` lists the part under `Parts`, and
-   `partslib kicad parts 4` carries `symbolIdStr`. Open it in the Symbol Chooser of the
-   nightly and confirm the symbol resolves with its body and pins.
-7. The working tree. `git -C kicad-libs status --short` shows the new footprint file and the
-   changed symbol library, and nothing else.
+```sh
+just base shell /install/bin/kicad-cli sym export svg \
+    /opt/kicad/libs/benri-projects/benri-projects.kicad_sym \
+    --symbol <symbol> --output /tmp/kicad/plot/<pn>
+just base shell /install/bin/kicad-cli fp export svg \
+    /opt/kicad/libs/benri-projects/benri-projects.pretty \
+    --fp <footprint> --output /tmp/kicad/plot/<pn>
+rsvg-convert -d 300 -p 300 "/tmp/kicad/plot/<pn>/<name>.svg" -o ".work/$pn/plot/<name>.png"
+```
 
-Present the checks, the residual warnings, and anything a human still has to decide. Ask
-the user to accept the part or return to a named step. Stop.
+No two graphics on one layer may overlap, and no text may sit on a line, a pad or another
+text. Reading the item back as data does not show this. Delete the plots when clean; `.work/`
+is scratch.
 
-## Hard rules
+## Rules
 
-- **Two stops only.** Step 1 and step 7. Do not present intermediate work for approval.
-- **Page N is PDF page N.** Never renumber, merge or move pages. Every citation depends on
-  it.
-- **Cite every value.** Use the datasheet's own table, figure or section number in the
-  label, for example `([Table 6-1, p. 9](<pn>.pdf#page=9))`.
-- **Do not invent.** If the datasheet does not state a value, write
-  `Not stated in the datasheet.` If you derive a value, show the derivation in the same
-  cell.
-- **The fitted variant only.** State which variant the summary and footprint describe.
-- **No board context.** Name no board, designator, net or application. State each
-  requirement in the datasheet's terms.
-- **Copy values exactly.** Keep the printed number and unit. Use `µ`, `Ω`, `°C`, `±` and a
-  space between number and unit. Do not round.
-- **Keep the part folder to three entries.** Everything else goes under `.work/<pn>/`.
-- **Use the workspace nightly.** Never the host KiCad, for authoring or for verification.
-
-## Reference map
-
-| Read | When |
-|---|---|
-| `references/summary.md` | Before writing `summary.md` |
-| `references/figures.md` | Before cropping or naming a figure |
-| `references/library.md` | Before creating the symbol and the footprint |
-| `assets/summary.md` | As the summary skeleton |
-| `house/footprint-rules.yaml` | Before setting a footprint distance |
-| `house-rules/Symbols.md` | Before naming or filling in the symbol |
-| `house-rules/Footprints.md` | Before naming or drawing the footprint |
+- The fitted variant only; say which package the outputs describe.
+- Copy the printed number and unit exactly, and cite the PDF page on every snip.
+- If the datasheet does not state a value, write `Not stated in the datasheet.`; do not invent.
+- Never the host KiCad, and never a text editor on `*.kicad_sym`, `*.kicad_mod` or `*.step`.
+- The part folder holds `<pn>.pdf` and `figures/`; everything else goes under `.work/<pn>/`.
